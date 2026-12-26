@@ -8,45 +8,48 @@ byte of colour codes. So label and log are compared by their letters and digits 
 import re
 import xml.etree.ElementTree as ET
 from bisect import bisect_right
+from collections.abc import Collection
 from dataclasses import dataclass
-from pathlib import Path
 
 from evaluation.download import DATA
+from why_ci_failed.log import Line, decode, read_log
 
 NOT_LETTER_OR_DIGIT = re.compile(r"[\W_]+")
 
 
 @dataclass(frozen=True)
-class Label:
-    log: str
+class LabelledLog:
+    name: str
     """Path below logs/, such as Python/nvbn@thefuck/failed/530361507.log"""
-    places: tuple[tuple[int, ...], ...]
-    """The labelled lines, for every place where the log has this text. The first is the label.
+    lines: list[Line]
+    labels: list[set[int]]
+    """The numbers of the labelled lines, once for every place where the log has the labelled text.
     Lines without a letter or digit are left out, because nobody misses a row of dashes."""
 
     @property
     def repository(self) -> str:
-        return self.log.split("/")[1]
-
-    @property
-    def path(self) -> Path:
-        return DATA / "logs" / self.log
+        return self.name.split("/")[1]
 
 
-def read_labels() -> list[Label]:
-    labels = []
+def read_labelled_logs(repositories: Collection[str]) -> list[LabelledLog]:
+    logs = []
     for file in sorted((DATA / "build-failure-reason").rglob("*.xml")):
+        if file.stem not in repositories:
+            continue
         for example in ET.parse(file).iter("Example"):
-            log = example.findtext("Log", "")
-            text = (DATA / "logs" / log).read_bytes().decode("utf-8", "replace")
-            places = find_places(text, example.findtext("Chunk", ""))
-            if not places:
-                raise ValueError(f"The labelled text is not in {log}")
-            labels.append(Label(log, places))
-    return sorted(labels, key=lambda label: label.log)
+            name = example.findtext("Log", "")
+            data = (DATA / "logs" / name).read_bytes()
+            lines = read_log(data)
+            readable = {line.number for line in lines if NOT_LETTER_OR_DIGIT.sub("", line.text)}
+            places = find_places(decode(data), example.findtext("Chunk", ""))
+            labels = [readable.intersection(place) for place in places]
+            if not labels or not all(labels):
+                raise ValueError(f"The labelled text is not in {name}")
+            logs.append(LabelledLog(name, lines, labels))
+    return sorted(logs, key=lambda log: log.name)
 
 
-def find_places(log: str, label: str) -> tuple[tuple[int, ...], ...]:
+def find_places(log: str, label: str) -> list[range]:
     """The line numbers of the labelled text, for each place where the log has it."""
     squeezed_lines = [NOT_LETTER_OR_DIGIT.sub("", line) for line in log.split("\n")]
     starts = []
@@ -62,6 +65,6 @@ def find_places(log: str, label: str) -> tuple[tuple[int, ...], ...]:
     while at >= 0:
         first = bisect_right(starts, at)
         last = bisect_right(starts, at + len(needle) - 1)
-        places.append(tuple(n for n in range(first, last + 1) if squeezed_lines[n - 1]))
+        places.append(range(first, last + 1))
         at = haystack.find(needle, at + len(needle))
-    return tuple(places)
+    return places
