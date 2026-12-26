@@ -21,8 +21,9 @@ from why_ci_failed.question import (
 )
 
 LONGEST_SENTENCE = 300
-CONTEXT = 3
-"""So many lines are shown before and after the ones that a model has chosen."""
+CONTEXT = 5
+"""So many lines are shown before and after the ones that a model has chosen. Chosen on the tuning
+part, where three were too few for some logs."""
 OTHER_PLACES = 2
 WORTH_A_LOOK = 1.9
 """On the tuning part, no second or third guess with a lower score was the right one."""

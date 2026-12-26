@@ -55,7 +55,7 @@ def test_model_chooses_and_the_lines_come_from_the_log(service: StandIn) -> None
     service.replies = [reply(6, 8, "`Cart adds up prices` got 12 instead of 10.")]
     result = explain(lines(TESTS), model(service))
     assert (result.first, result.last) == (6, 8)
-    assert result.lines == lines(TESTS)[2:10]
+    assert result.lines == lines(TESTS)[:10]
     assert result.sentence == "`Cart adds up prices` got 12 instead of 10."
     assert result.sure
     assert result.by_model
@@ -120,11 +120,18 @@ def test_not_sure_when_the_model_is_not(service: StandIn) -> None:
     assert not result.sure
 
 
+def test_shows_some_lines_around_the_choice_of_the_model(service: StandIn) -> None:
+    service.replies = [reply(302, 303)]
+    result = explain(lines(LONG), model(service))
+    assert (result.first, result.last) == (302, 303)
+    assert [line.number for line in result.lines] == list(range(297, 309))
+
+
 def test_never_shows_more_than_a_screen(service: StandIn) -> None:
     service.replies = [reply(565, 602)]
     result = explain(lines(LONG), model(service))
-    assert [line.number for line in result.lines] == list(range(562, 562 + LIMIT))
-    assert result.last == 562 + LIMIT - 1
+    assert [line.number for line in result.lines] == list(range(560, 560 + LIMIT))
+    assert result.last == 560 + LIMIT - 1
 
 
 def test_endless_line_does_not_end_up_in_the_sentence() -> None:

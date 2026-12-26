@@ -1,0 +1,300 @@
+{
+ "model": "gemini-3.1-flash-lite",
+ "methods": {
+  "With the language model": {
+   "logs": 20,
+   "solved": 0.9,
+   "interval_from": 0.75,
+   "interval_to": 1.0,
+   "whole_label_shown": 0.6,
+   "median_lines_shown": 15.5
+  },
+  "Without": {
+   "logs": 20,
+   "solved": 0.95,
+   "interval_from": 0.85,
+   "interval_to": 1.0,
+   "whole_label_shown": 0.65,
+   "median_lines_shown": 30.0
+  }
+ },
+ "gain": -0.05,
+ "interval_of_the_gain": [
+  -0.2,
+  0.1
+ ],
+ "confidence": {
+  "sure": {
+   "logs": 16,
+   "solved": 0.938
+  },
+  "not sure": {
+   "logs": 4,
+   "solved": 0.75
+  }
+ },
+ "refused_answers": 0,
+ "left_out_sentences": 1,
+ "logs": [
+  {
+   "log": "Haskell/purescript@purescript/failed/573089600.log",
+   "solved": true,
+   "solved_without": true,
+   "lines": [
+    627,
+    650
+   ],
+   "kind": "build",
+   "sure": true,
+   "sentence": "The build failed due to a type mismatch error in `Language/PureScript/Environment.hs` where `Bool -> TypeClassData` was expected as `TypeClassData`.",
+   "how": "The language model gemini-3.1-flash-lite chose these lines."
+  },
+  {
+   "log": "PHP/bcit-ci@CodeIgniter/failed/514356719.log",
+   "solved": true,
+   "solved_without": true,
+   "lines": [
+    235,
+    238
+   ],
+   "kind": "test",
+   "sure": true,
+   "sentence": "The test `Form_validation_test::test_rule_valid_date` failed to assert that `false` is `true` at `Form_validation_test.php:318`.",
+   "how": "The language model gemini-3.1-flash-lite chose these lines."
+  },
+  {
+   "log": "Shell/tldr-pages@tldr/failed/566346797.log",
+   "solved": true,
+   "solved_without": true,
+   "lines": [
+    213,
+    217
+   ],
+   "kind": "test",
+   "sure": true,
+   "sentence": "The file `pages/windows/cmd.md` has a parse error on line 35 and is missing a closing backtick for a command example on line 34.",
+   "how": "The language model gemini-3.1-flash-lite chose these lines."
+  },
+  {
+   "log": "VimL/junegunn@vim-plug/failed/413520039.log",
+   "solved": false,
+   "solved_without": true,
+   "lines": [
+    1151,
+    1152
+   ],
+   "kind": "test",
+   "sure": false,
+   "sentence": "The test for `Commit hash support` failed because `goyo.vim` had an invalid `HEAD` reference, expected `fffffff` but actual was `5b8bd03`.",
+   "how": "The language model gemini-3.1-flash-lite chose these lines. Texts that look like secrets were taken out before: 1."
+  },
+  {
+   "log": "C++/BVLC@caffe/failed/214327990.log",
+   "solved": true,
+   "solved_without": true,
+   "lines": [
+    1399,
+    1408
+   ],
+   "kind": "dependency",
+   "sure": true,
+   "sentence": "The configuration failed because `CMake` could not find `Halide`, specifically missing `HALIDE_LIBRARIES` and `HALIDE_INCLUDE_DIR`.",
+   "how": "The language model gemini-3.1-flash-lite chose these lines."
+  },
+  {
+   "log": "Lua/martanne@vis/failed/234575042.log",
+   "solved": true,
+   "solved_without": true,
+   "lines": [
+    928,
+    952
+   ],
+   "kind": "test",
+   "sure": true,
+   "sentence": "The test suite failed with 0/44 tests passing as indicated by `ERROR` status for multiple test cases in `make -C test/vis`.",
+   "how": "The language model gemini-3.1-flash-lite chose these lines."
+  },
+  {
+   "log": "Java/square@retrofit/failed/484944937.log",
+   "solved": true,
+   "solved_without": true,
+   "lines": [
+    4611,
+    4613
+   ],
+   "kind": "test",
+   "sure": true,
+   "sentence": "The `MoshiConverterFactoryTest` failed with `java.lang.NoSuchMethodError: okio.BufferedSource.getBuffer()Lokio/Buffer;` during the build.",
+   "how": "The language model gemini-3.1-flash-lite chose these lines."
+  },
+  {
+   "log": "Swift/vsouza@awesome-ios/failed/560497551.log",
+   "solved": false,
+   "solved_without": true,
+   "lines": [
+    2971,
+    2971
+   ],
+   "kind": "test",
+   "sure": true,
+   "sentence": "The URL `https://swift.sandbox.bluemix.net` failed because the TCP connection could not be opened, resulting in a `Name or service not known` error.",
+   "how": "The language model gemini-3.1-flash-lite chose these lines."
+  },
+  {
+   "log": "C/php@php-src/failed/530655545.log",
+   "solved": true,
+   "solved_without": true,
+   "lines": [
+    608,
+    624
+   ],
+   "kind": "test",
+   "sure": true,
+   "sentence": "The test suite failed because `Zend/tests/array_unpack/basic.phpt`, `Zend/tests/array_unpack/ref1.phpt`, and `Zend/tests/array_unpack/string_keys.phpt` encountered errors during execution.",
+   "how": "The language model gemini-3.1-flash-lite chose these lines."
+  },
+  {
+   "log": "Rust/BurntSushi@ripgrep/failed/524445021.log",
+   "solved": true,
+   "solved_without": true,
+   "lines": [
+    569,
+    576
+   ],
+   "kind": "build",
+   "sure": true,
+   "sentence": "The build failed because `pcre2-sys v0.2.0` panicked while running its build script, failing to find a required file or directory.",
+   "how": "The language model gemini-3.1-flash-lite chose these lines. Texts that look like secrets were taken out before: 1."
+  },
+  {
+   "log": "Elixir/elixir-lang@elixir/failed/574387148.log",
+   "solved": true,
+   "solved_without": true,
+   "lines": [
+    261,
+    268
+   ],
+   "kind": "test",
+   "sure": true,
+   "sentence": "The test `test consolidation extracts implementations with binary` in `Protocol.ConsolidationTest` failed because `List` was not found in `protos`.",
+   "how": "The language model gemini-3.1-flash-lite chose these lines."
+  },
+  {
+   "log": "Lisp/purcell@emacs.d/failed/515415388.log",
+   "solved": true,
+   "solved_without": true,
+   "lines": [
+    535,
+    559
+   ],
+   "kind": "dependency",
+   "sure": true,
+   "sentence": "The build failed because a required dependency, `scratch`, could not be installed as it requires `emacs-25.1`, which is unavailable.",
+   "how": "The language model gemini-3.1-flash-lite chose these lines. Texts that look like secrets were taken out before: 1."
+  },
+  {
+   "log": "Perl/jlord@git-it-electron/failed/189032849.log",
+   "solved": true,
+   "solved_without": false,
+   "lines": [
+    411,
+    435
+   ],
+   "kind": "style check",
+   "sure": false,
+   "sentence": "The `standard` style check failed with an `Unexpected token ILLEGAL` error when parsing files in `node_modules/babel-eslint/babylon-to-espree/toToken.js`.",
+   "how": "The language model gemini-3.1-flash-lite chose these lines."
+  },
+  {
+   "log": "Haskell/jgm@pandoc/failed/483389926.log",
+   "solved": true,
+   "solved_without": true,
+   "lines": [
+    1106,
+    1112
+   ],
+   "kind": "build",
+   "sure": true,
+   "sentence": "The build failed because `src/Text/Pandoc/Writers/Ipynb.hs` triggered a redundant import warning, which was treated as an error due to `-Werror`.",
+   "how": "The language model gemini-3.1-flash-lite chose these lines."
+  },
+  {
+   "log": "CoffeeScript/jashkenas@coffeescript/failed/429651194.log",
+   "solved": true,
+   "solved_without": true,
+   "lines": [
+    483,
+    488
+   ],
+   "kind": "test",
+   "sure": false,
+   "sentence": "The test suite failed because `getExpressionAst` is not defined in `test/abstract_syntax_tree.coffee`.",
+   "how": "The language model gemini-3.1-flash-lite chose these lines."
+  },
+  {
+   "log": "TypeScript/Microsoft@TypeScript/failed/567323035.log",
+   "solved": true,
+   "solved_without": true,
+   "lines": [
+    391,
+    411
+   ],
+   "kind": "test",
+   "sure": true,
+   "sentence": "The `Public APIs` tests failed because the baseline files `api/typescript.d.ts` and `api/tsserverlibrary.d.ts` have changed.",
+   "how": "The language model gemini-3.1-flash-lite chose these lines."
+  },
+  {
+   "log": "Erlang/erlang@otp/failed/555761574.log",
+   "solved": true,
+   "solved_without": true,
+   "lines": [
+    488,
+    489
+   ],
+   "kind": "build",
+   "sure": false,
+   "sentence": "The build failed due to an error in `prim_file:read_handle_info_nif/1` function, indicating a missing or incompatible library during the `OTP` build process.",
+   "how": "The language model gemini-3.1-flash-lite chose these lines."
+  },
+  {
+   "log": "Ruby/jekyll@jekyll/failed/557871100.log",
+   "solved": true,
+   "solved_without": true,
+   "lines": [
+    1132,
+    1134
+   ],
+   "kind": "test",
+   "sure": true,
+   "sentence": "The test `TestKramdown#test_: kramdown when a custom highlighter is chosen should use the chosen highlighter if it's available` failed with an assertion error.",
+   "how": "The language model gemini-3.1-flash-lite chose these lines."
+  },
+  {
+   "log": "Scala/twitter@finagle/failed/567176660.log",
+   "solved": true,
+   "solved_without": true,
+   "lines": [
+    3346,
+    3348
+   ],
+   "kind": "test",
+   "sure": true,
+   "sentence": "The test `ConcurrencyEndToEndTest` failed because `10.0` was not greater than `10` as expected in `ConcurrencyEndToEndTest.scala:73`.",
+   "how": "The language model gemini-3.1-flash-lite chose these lines. Texts that look like secrets were taken out before: 2."
+  },
+  {
+   "log": "HTML/necolas@normalize.css/failed/227808098.log",
+   "solved": true,
+   "solved_without": true,
+   "lines": [
+    402,
+    407
+   ],
+   "kind": "style check",
+   "sure": true,
+   "sentence": "The log says: > stylelint *.css",
+   "how": "The language model gemini-3.1-flash-lite chose these lines. Its sentence was left out, because the log has no “Unexpected missing end-of-source newline”."
+  }
+ ]
+}

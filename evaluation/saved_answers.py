@@ -19,13 +19,14 @@ class Pace:
 
     def __init__(self, per_minute: float, limit: int) -> None:
         self.seconds = 60 / per_minute
-        self.left = limit
+        self.limit = limit
+        self.used = 0
         self.next = 0.0
 
     def __call__(self) -> None:
-        if self.left <= 0:
+        if self.used >= self.limit:
             raise UnfinishedError("the limit for the number of requests is reached")
-        self.left -= 1
+        self.used += 1
         time.sleep(max(0.0, self.next - time.monotonic()))
         self.next = time.monotonic() + self.seconds
 

@@ -54,13 +54,15 @@ def main() -> None:
     )
     logs, clues = read_part(arguments.part)
     logs = logs[: arguments.logs]
-    outcomes = []
+    outcomes: list[Outcome] = []
     for log in logs:
         try:
             outcomes.append(try_out(log, clues[log.name], model))
         except UnfinishedError as error:
-            sys.exit(f"Unfinished, because {error}. {len(outcomes)} of {len(logs)} logs are done.")
+            done = f"{len(outcomes)} of {len(logs)} logs are done"
+            sys.exit(f"Unfinished, because {error}. {done}, after {pace.used} requests.")
         print(f"{len(outcomes)} of {len(logs)}: {log.name}", file=sys.stderr)
+    print(f"Requests, with further tries: {pace.used}", file=sys.stderr)
 
     results = {"model": model.name} | score(outcomes)
     text = json.dumps(results, indent=1, ensure_ascii=False) + "\n"
