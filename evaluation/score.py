@@ -76,27 +76,38 @@ def score(logs: Sequence[LabelledLog], clues: Mapping[str, Clues]) -> dict[str, 
         methods[name] = summary([judge(log, method(log.lines, clues[log.name])) for log in logs])
         print(table_row(name, methods[name]))
 
-    result: dict[str, object] = {
-        "methods": methods,
-        "confidence of the last method": confidence(logs, clues),
+    figures = {
+        "confidence of the tool": confidence(logs, clues),
         "parts": {
             "whole log": reach(logs, {log.name: log.lines for log in logs}),
             "failed step": reach(logs, {log.name: clues[log.name].step for log in logs}),
             "candidates": reach(logs, {log.name: candidates(clues[log.name]) for log in logs}),
         },
     }
-    print(json.dumps({key: value for key, value in result.items() if key != "methods"}, indent=1))
-    return result
+    print(json.dumps(figures, indent=1))
+    return {"methods": methods} | figures | {"mistakes of the tool": mistakes(logs, clues)}
 
 
 def confidence(logs: Sequence[LabelledLog], clues: Mapping[str, Clues]) -> dict[str, Numbers]:
-    """How often the last method is right when it says that it's sure, and when it doesn't."""
+    """How often the tool is right when it says that it's sure, and when it doesn't."""
     groups: dict[str, list[bool]] = {"sure": [], "not sure": []}
     for log in logs:
         place = find_place(clues[log.name])
-        right = solved(log.labels, range(place.first, place.last + 1))
-        groups["sure" if place.sure else "not sure"].append(right)
+        groups["sure" if place.sure else "not sure"].append(solved(log.labels, place.shown))
     return {name: {"logs": len(right), "solved": share(right)} for name, right in groups.items()}
+
+
+def mistakes(logs: Sequence[LabelledLog], clues: Mapping[str, Clues]) -> dict[str, list[str]]:
+    """The logs that the tool doesn't solve, by where the label is."""
+    groups: dict[str, list[str]] = {"label outside the failed step": [], "label in the step": []}
+    for log in logs:
+        step = clues[log.name].step
+        if not solved(log.labels, find_place(clues[log.name]).shown):
+            inside = enough_shown(log.labels, {line.number for line in step})
+            groups["label in the step" if inside else "label outside the failed step"].append(
+                log.name
+            )
+    return groups
 
 
 def reach(logs: Sequence[LabelledLog], parts: Mapping[str, list[Line]]) -> Numbers:

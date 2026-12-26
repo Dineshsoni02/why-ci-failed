@@ -39,6 +39,10 @@ class Place:
     """The line where the explanation seems to start. It's between first and last."""
     sure: bool
 
+    @property
+    def shown(self) -> range:
+        return range(self.first, self.last + 1)
+
 
 def look_for_clues(lines: list[Line]) -> Clues:
     step = failed_step(lines)

@@ -42,8 +42,7 @@ def classifier_only(_: list[Line], clues: Clues) -> Sequence[int]:
 
 def rules_then_classifier(_: list[Line], clues: Clues) -> Sequence[int]:
     """What the tool does without a language model."""
-    place = find_place(clues)
-    return range(place.first, place.last + 1)
+    return find_place(clues).shown
 
 
 def half_a_screen(_: list[Line], clues: Clues) -> Sequence[int]:

@@ -58,7 +58,7 @@
     "median_lines_shown": 15.0
    }
   },
-  "confidence of the last method": {
+  "confidence of the tool": {
    "sure": {
     "logs": 238,
     "solved": 0.983
@@ -81,6 +81,45 @@
     "median_lines": 123.5,
     "has_enough_labelled_lines": 0.947
    }
+  },
+  "mistakes of the tool": {
+   "label outside the failed step": [
+    "C++/electron@electron/failed/303140404.log",
+    "C++/electron@electron/failed/303144317.log",
+    "C++/electron@electron/failed/303153628.log",
+    "C++/electron@electron/failed/303172126.log",
+    "C++/electron@electron/failed/303174572.log",
+    "C++/electron@electron/failed/303176966.log",
+    "C++/electron@electron/failed/303184368.log",
+    "C++/electron@electron/failed/303191669.log",
+    "C++/electron@electron/failed/303192562.log",
+    "C++/electron@electron/failed/303195467.log",
+    "CoffeeScript/jashkenas@coffeescript/failed/420204574.log",
+    "CoffeeScript/jashkenas@coffeescript/failed/460615864.log",
+    "CoffeeScript/jashkenas@coffeescript/failed/507400442.log",
+    "Haskell/koalaman@shellcheck/failed/540421319.log",
+    "Haskell/koalaman@shellcheck/failed/540436118.log",
+    "Lua/martanne@vis/failed/341760702.log",
+    "Lua/martanne@vis/failed/496555781.log",
+    "TypeScript/angular@angular/failed/499899891.log",
+    "TypeScript/angular@angular/failed/502664562.log",
+    "VimL/junegunn@vim-plug/failed/445184806.log"
+   ],
+   "label in the step": [
+    "C/php@php-src/failed/530444639.log",
+    "Haskell/purescript@purescript/failed/549447715.log",
+    "Haskell/purescript@purescript/failed/551305362.log",
+    "Haskell/purescript@purescript/failed/569639746.log",
+    "Objective-C/ReactiveCocoa@ReactiveCocoa/failed/546036140.log",
+    "Objective-C/ReactiveCocoa@ReactiveCocoa/failed/567078470.log",
+    "Objective-C/ReactiveCocoa@ReactiveCocoa/failed/567078868.log",
+    "Objective-C/Realm@realm-cocoa/failed/552057535.log",
+    "Perl/jlord@git-it-electron/failed/189032849.log",
+    "Perl/jlord@git-it-electron/failed/189033034.log",
+    "Perl/jlord@git-it-electron/failed/189034096.log",
+    "Perl/jlord@git-it-electron/failed/189034833.log",
+    "Scala/twitter@finagle/failed/565192758.log"
+   ]
   }
  }
 }

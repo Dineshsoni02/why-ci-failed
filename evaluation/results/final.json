@@ -58,7 +58,7 @@
     "median_lines_shown": 15
    }
   },
-  "confidence of the last method": {
+  "confidence of the tool": {
    "sure": {
     "logs": 208,
     "solved": 0.861
@@ -81,6 +81,95 @@
     "median_lines": 127,
     "has_enough_labelled_lines": 0.897
    }
+  },
+  "mistakes of the tool": {
+   "label outside the failed step": [
+    "Erlang/processone@ejabberd/failed/554568247.log",
+    "Erlang/processone@ejabberd/failed/555702367.log",
+    "Erlang/processone@ejabberd/failed/557756393.log",
+    "Erlang/processone@ejabberd/failed/557787572.log",
+    "Erlang/processone@ejabberd/failed/566947386.log",
+    "Erlang/processone@ejabberd/failed/570754006.log",
+    "Java/iluwatar@java-design-patterns/failed/564609653.log",
+    "Java/iluwatar@java-design-patterns/failed/564623643.log",
+    "Java/iluwatar@java-design-patterns/failed/564633185.log",
+    "Java/iluwatar@java-design-patterns/failed/565118220.log",
+    "Java/iluwatar@java-design-patterns/failed/565203161.log",
+    "Java/iluwatar@java-design-patterns/failed/565237143.log",
+    "Java/iluwatar@java-design-patterns/failed/565283745.log",
+    "Lua/cmusatyalab@openface/failed/196472359.log",
+    "Python/nvbn@thefuck/failed/537373579.log",
+    "Python/nvbn@thefuck/failed/537374319.log",
+    "Python/nvbn@thefuck/failed/540933341.log",
+    "R/rstudio@shiny/failed/574875945.log",
+    "R/rstudio@shiny/failed/574887432.log",
+    "R/rstudio@shiny/failed/574891057.log",
+    "R/rstudio@shiny/failed/575046224.log",
+    "R/rstudio@shiny/failed/575046237.log",
+    "R/rstudio@shiny/failed/575510992.log",
+    "Ruby/discourse@discourse/failed/565586706.log",
+    "Ruby/discourse@discourse/failed/566028969.log",
+    "Scala/scala@scala/failed/567103817.log",
+    "Swift/SwiftyJSON@SwiftyJSON/failed/431821442.log",
+    "Swift/SwiftyJSON@SwiftyJSON/failed/431826490.log"
+   ],
+   "label in the step": [
+    "C#/powershell@PowerShell/failed/536509309.log",
+    "C#/powershell@PowerShell/failed/536509314.log",
+    "C++/bitcoin@bitcoin/failed/567190249.log",
+    "C++/bitcoin@bitcoin/failed/567191495.log",
+    "C++/bitcoin@bitcoin/failed/567204447.log",
+    "C/git@git/failed/565956904.log",
+    "C/git@git/failed/565962321.log",
+    "C/git@git/failed/565980859.log",
+    "C/git@git/failed/566701284.log",
+    "CSS/twbs@bootstrap/failed/567306350.log",
+    "CoffeeScript/postcss@autoprefixer/failed/460085832.log",
+    "CoffeeScript/postcss@autoprefixer/failed/460092373.log",
+    "CoffeeScript/postcss@autoprefixer/failed/524727137.log",
+    "Go/avelino@awesome-go/failed/553491785.log",
+    "Go/avelino@awesome-go/failed/560328897.log",
+    "Go/avelino@awesome-go/failed/560330322.log",
+    "Go/avelino@awesome-go/failed/566068072.log",
+    "Go/ethereum@go-ethereum/failed/566352197.log",
+    "Go/ethereum@go-ethereum/failed/566824752.log",
+    "Go/ethereum@go-ethereum/failed/567288450.log",
+    "Lua/cmusatyalab@openface/failed/199278645.log",
+    "Lua/cmusatyalab@openface/failed/199281591.log",
+    "PHP/symfony@symfony/failed/567025178.log",
+    "PHP/symfony@symfony/failed/567049674.log",
+    "PHP/symfony@symfony/failed/567128138.log",
+    "PHP/symfony@symfony/failed/567139043.log",
+    "PHP/symfony@symfony/failed/567140275.log",
+    "R/rstudio@shiny/failed/575521370.log",
+    "R/twitter@AnomalyDetection/failed/45992929.log",
+    "R/twitter@AnomalyDetection/failed/48330777.log",
+    "Ruby/discourse@discourse/failed/566815121.log",
+    "Ruby/discourse@discourse/failed/566876907.log",
+    "Scala/akka@akka/failed/562463188.log",
+    "Scala/akka@akka/failed/563433903.log",
+    "Scala/akka@akka/failed/563894866.log",
+    "Scala/akka@akka/failed/564946313.log",
+    "Scala/akka@akka/failed/565853641.log",
+    "Scala/scala@scala/failed/566675131.log",
+    "Scala/scala@scala/failed/566726054.log",
+    "Scala/scala@scala/failed/567060744.log",
+    "Scala/scala@scala/failed/567174876.log",
+    "Swift/Alamofire@Alamofire/failed/553190487.log",
+    "Swift/Alamofire@Alamofire/failed/556020562.log",
+    "Swift/Alamofire@Alamofire/failed/559137810.log",
+    "Swift/Alamofire@Alamofire/failed/562608867.log",
+    "VimL/neovim@neovim/failed/567614596.log",
+    "VimL/neovim@neovim/failed/567659224.log",
+    "VimL/neovim@neovim/failed/567670361.log",
+    "VimL/neovim@neovim/failed/567681636.log",
+    "VimL/neovim@neovim/failed/567681970.log",
+    "VimL/neovim@neovim/failed/567682531.log",
+    "VimL/neovim@neovim/failed/567686448.log",
+    "VimL/neovim@neovim/failed/567689244.log",
+    "VimL/neovim@neovim/failed/567689318.log",
+    "VimL/neovim@neovim/failed/567711736.log"
+   ]
   }
  },
  "sample of the final part": {
@@ -142,7 +231,7 @@
     "median_lines_shown": 15.0
    }
   },
-  "confidence of the last method": {
+  "confidence of the tool": {
    "sure": {
     "logs": 55,
     "solved": 0.855
@@ -165,6 +254,29 @@
     "median_lines": 124.5,
     "has_enough_labelled_lines": 0.91
    }
+  },
+  "mistakes of the tool": {
+   "label outside the failed step": [
+    "Erlang/processone@ejabberd/failed/554568247.log",
+    "Erlang/processone@ejabberd/failed/570754006.log",
+    "Java/iluwatar@java-design-patterns/failed/564609653.log",
+    "R/rstudio@shiny/failed/574891057.log",
+    "Ruby/discourse@discourse/failed/565586706.log",
+    "Swift/SwiftyJSON@SwiftyJSON/failed/431821442.log"
+   ],
+   "label in the step": [
+    "C++/bitcoin@bitcoin/failed/567191495.log",
+    "C/git@git/failed/565956904.log",
+    "C/git@git/failed/566701284.log",
+    "Go/avelino@awesome-go/failed/560330322.log",
+    "PHP/symfony@symfony/failed/567025178.log",
+    "Ruby/discourse@discourse/failed/566815121.log",
+    "Scala/akka@akka/failed/563894866.log",
+    "Scala/scala@scala/failed/567174876.log",
+    "Swift/Alamofire@Alamofire/failed/556020562.log",
+    "VimL/neovim@neovim/failed/567614596.log",
+    "VimL/neovim@neovim/failed/567686448.log"
+   ]
   }
  }
 }
