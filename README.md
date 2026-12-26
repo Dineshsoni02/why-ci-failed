@@ -61,8 +61,9 @@ only for public logs.
 ## Results
 
 [LogChunks](https://zenodo.org/records/3632351) has 797 logs of failed Travis CI builds from 80
-repositories. People marked the part of each log that explains the failure. The rules were written
-and the classifier was trained with 40 of the repositories. This is the score on the other 40:
+repositories. In each log, people labelled the part that explains the failure. The rules were
+written and the classifier was trained with 40 of the repositories. This is the score on the other
+40:
 
 | Method | Solved | 95% interval | Whole label shown | Lines shown (median) |
 |---|---|---|---|---|
@@ -75,15 +76,15 @@ and the classifier was trained with 40 of the repositories. This is the score on
 | The same, but at most 15 lines | 68.9% | 59% to 78% | 41.6% | 15 |
 
 "Keyword rules, then line classifier" is the tool without a language model. A log is solved if at
-most 30 lines are shown and they contain at least half of the marked ones, or five of a long mark.
-Without the limit, showing everything would always win: the median log has 970 lines.
+most 30 lines are shown and they contain at least half of the labelled ones, or five of a long
+label. Without the limit, showing everything would always win: the median log has 970 lines.
 
 - **The language model has no score yet.** `evaluation/ask_model.py` is ready to ask it about 100 of
   these logs. Until then, nothing here shows that it is better than the rules.
 - On the first 40 repositories, the tool solved 91.7%. New projects fail in ways that the rules
   don't know.
 - "Sure" is a hint, not a promise: 86% of those logs were solved, and 72% of the others.
-- Of the 83 logs that weren't solved, 28 have their mark outside of the step that the tool chose.
+- Of the 83 logs that weren't solved, 28 have their label outside of the step that the tool chose.
 
 LogChunks has no logs of GitHub Actions. On 68 failed jobs of 37 public repositories (26 December
 2026), the tool found the step that GitHub reports as failed in 67. In the other one, an earlier
@@ -102,10 +103,10 @@ uv run python -m evaluation.github_steps  # takes the newest runs, so the result
 - Nobody uses it yet.
 - The scored logs are from 2019 and earlier. That's older than today's language models, so a model
   may have seen them in its training.
-- The 40 repositories of the table weren't completely unseen. Before the split, four of their marks
+- The 40 repositories of the table weren't completely unseen. Before the split, four of their labels
   were read to learn the format, and all logs were searched for the ways in which Travis CI words a
   failed command.
-- Some marks are wrong. The authors asked developers about 144 of them, and 12 weren't the reason.
+- Some labels are wrong. The authors asked developers about 144 of them, and 12 weren't the reason.
 - If a step only checks the result of an earlier one, you see the check and not the reason.
 - The kind of failure is a guess. The data has no answers to measure it with.
 - Secrets are recognized by their looks, so some can be missed.
