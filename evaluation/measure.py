@@ -39,19 +39,21 @@ def whole_label_shown(labels: Sequence[set[int]], shown: Collection[int]) -> boo
     return len(shown) <= LIMIT and any(label.issubset(shown) for label in labels)
 
 
-def interval(results: Sequence[tuple[str, bool]], rounds: int = 10_000) -> tuple[float, float]:
-    """The 95% interval of the share of solved logs, for (repository, solved) pairs.
+def interval(results: Sequence[tuple[str, float]], rounds: int = 10_000) -> tuple[float, float]:
+    """The 95% interval of the mean, for pairs of a repository and a value.
+
+    The value is 1 for a solved log and 0 for another one, or the difference of two methods.
 
     Whole repositories are drawn, because logs of one repository often fail in the same way.
     """
     by_repository = defaultdict(list)
-    for repository, is_solved in results:
-        by_repository[repository].append(is_solved)
+    for repository, value in results:
+        by_repository[repository].append(value)
     groups = [(sum(group), len(group)) for _, group in sorted(by_repository.items())]
     draw = random.Random(0)
     shares = []
     for _ in range(rounds):
         drawn = draw.choices(groups, k=len(groups))
-        shares.append(sum(hits for hits, _ in drawn) / sum(size for _, size in drawn))
+        shares.append(sum(total for total, _ in drawn) / sum(size for _, size in drawn))
     shares.sort()
     return shares[int(0.025 * rounds)], shares[int(0.975 * rounds)]

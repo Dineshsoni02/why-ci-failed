@@ -1,7 +1,7 @@
 """Puts the parts together: from the lines of a log to everything that the user gets to see."""
 
 import re
-from collections.abc import Iterable, Mapping
+from collections.abc import Iterable, Mapping, Sequence
 from dataclasses import dataclass
 from typing import Protocol
 
@@ -59,10 +59,15 @@ class Explanation:
     by_model: bool
     how: str
     """How the lines were found, for the user."""
+    invented: Sequence[str] = ()
+    """Names in the sentence of the model that the log doesn't have. The sentence is left out."""
 
 
 def explain(log: list[Line], model: Answers | None) -> Explanation:
-    clues = look_for_clues(log)
+    return explain_step(look_for_clues(log), model)
+
+
+def explain_step(clues: Clues, model: Answers | None) -> Explanation:
     place = find_place(clues)
     if model is None:
         return from_rules(clues, place, "none is set up")
@@ -101,7 +106,8 @@ def from_model(
     if question.removed_secrets:
         how += f" Texts that look like secrets were taken out before: {question.removed_secrets}."
     sentence = answer.sentence
-    if invented := invented_names(sentence, question):
+    invented = invented_names(sentence, question)
+    if invented:
         how += f" Its sentence was left out, because the log has no “{invented[0]}”."
         chosen = between(lines, answer.first_line, last)
         sentence = f"The log says: {headline([line.message for line in chosen])}"
@@ -117,6 +123,7 @@ def from_model(
         elsewhere=other_places(clues, lines),
         by_model=True,
         how=how,
+        invented=invented,
     )
 
 

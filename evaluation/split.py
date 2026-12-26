@@ -9,6 +9,7 @@ No repository is in both, because logs of one repository often fail in the same 
 import json
 import random
 from collections import defaultdict
+from collections.abc import Iterable
 from itertools import zip_longest
 from pathlib import Path
 
@@ -46,6 +47,16 @@ def make_split(logs: list[str]) -> dict[str, list[str]]:
         "final": final,
         "final_sample": sorted(in_turns[:SAMPLE]),
     }
+
+
+def one_per_repository(logs: Iterable[str]) -> list[str]:
+    """One log of every repository, in a random order that is always the same."""
+    by_repository = defaultdict(list)
+    for log in sorted(logs):
+        by_repository[log.split("/")[1]].append(log)
+    draw = random.Random(SEED)
+    chosen = [draw.choice(group) for _, group in sorted(by_repository.items())]
+    return draw.sample(chosen, len(chosen))
 
 
 def main() -> None:
