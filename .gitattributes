@@ -1,2 +1,4 @@
 * text=auto eol=lf
 *.png binary
+# Logs keep their carriage returns.
+*.log -text

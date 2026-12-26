@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{% if report %}{{ report.name }} – {% endif %}why-ci-failed</title>
+  <link rel="icon" href="/static/icon.svg">
+  <link rel="stylesheet" href="/static/style.css">
+  <script src="/static/wait.js" defer></script>
+</head>
+<body>
+  <header>
+    <a class="name" href="/">why-ci-failed</a>
+    <p>Finds the few lines of a build log that explain why the build failed.</p>
+  </header>
+
+  <main>
+    {% if error %}
+    <p class="error" role="alert">{{ error }}</p>
+    {% endif %}
+
+    {% if report %}
+    {% include "report.html" %}
+    <h2>Look at another log</h2>
+    {% endif %}
+
+    <div class="forms">
+      <form action="/file" method="post" enctype="multipart/form-data">
+        <label for="log">A log file</label>
+        <input id="log" name="log" type="file" required>
+        <button data-wait="Reading the log…">Explain this log</button>
+      </form>
+      <form action="/run" method="post">
+        <label for="address">Or a failed run on GitHub Actions</label>
+        <input id="address" name="address" type="url" required value="{{ address }}"
+          placeholder="https://github.com/owner/repository/actions/runs/…">
+        <button data-wait="Getting the log…">Explain this run</button>
+      </form>
+    </div>
+    <p id="waiting" class="waiting" role="status"></p>
+
+    {% if not report %}
+    <h2>Or try one of these logs</h2>
+    <ul class="examples">
+      {% for name, title in examples.items() %}
+      <li><a href="/examples/{{ name }}">{{ title }}</a> <span>{{ name }}.log</span></li>
+      {% endfor %}
+    </ul>
+    {% endif %}
+  </main>
+
+  <footer>
+    {% if model %}
+    <p>The language model {{ model }} gets to see at most 150 lines of the step that failed. Texts
+      that look like secrets are taken out before.</p>
+    {% else %}
+    <p>No language model is set up, so nothing leaves this computer.</p>
+    {% endif %}
+  </footer>
+</body>
+</html>

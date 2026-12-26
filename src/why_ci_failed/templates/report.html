@@ -1,0 +1,51 @@
+{% set found = report.explanation %}
+<article aria-labelledby="sentence">
+  <h1 id="sentence">{{ found.sentence | code }}</h1>
+
+  <dl>
+    <div><dt>Kind of failure</dt><dd>{{ found.kind }}</dd></div>
+    <div><dt>Confidence</dt><dd>{{ "sure" if found.sure else "not sure" }}</dd></div>
+    <div><dt>Failed step</dt><dd><code>{{ found.command or "unknown" }}</code></dd></div>
+    {% if report.job %}
+    <div><dt>Failed job</dt><dd><a href="{{ report.job.address }}">{{ report.job.name }}</a></dd></div>
+    {% endif %}
+  </dl>
+
+  <table class="log">
+    <caption>Lines {{ "{:,}".format(found.lines[0].number) }} to
+      {{ "{:,}".format(found.lines[-1].number) }} of {{ "{:,}".format(report.length) }}
+      in {{ report.name }}</caption>
+    {% for line in found.lines %}
+    {% if found.first <= line.number <= found.last %}
+    <tr class="reason"><th scope="row">{{ line.number }}</th><td><mark>{{ line.text | shorten }}</mark></td></tr>
+    {% else %}
+    <tr><th scope="row">{{ line.number }}</th><td>{{ line.text | shorten }}</td></tr>
+    {% endif %}
+    {% endfor %}
+  </table>
+
+  <p class="how">{{ found.how }}</p>
+
+  {% if not found.sure %}
+  <h2>If this isn’t the reason</h2>
+  {% if found.elsewhere %}
+  <p>These lines could be it as well:</p>
+  <table class="log">
+    {% for line in found.elsewhere %}
+    <tr><th scope="row">{{ line.number }}</th><td>{{ line.text | shorten }}</td></tr>
+    {% endfor %}
+  </table>
+  {% else %}
+  <p>No other line of this step stands out, so please look at the whole step in the log.</p>
+  {% endif %}
+  {% endif %}
+
+  {% if report.other_failed_jobs %}
+  <h2>Other failed jobs of this run</h2>
+  <ul>
+    {% for job in report.other_failed_jobs %}
+    <li><a href="{{ job.address }}">{{ job.name }}</a></li>
+    {% endfor %}
+  </ul>
+  {% endif %}
+</article>
