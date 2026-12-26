@@ -79,12 +79,30 @@ written and the classifier was trained with 40 of the repositories. This is the 
 most 30 lines are shown and they contain at least half of the labelled ones, or five of a long
 label. Without the limit, showing everything would always win: the median log has 970 lines.
 
-- **The language model has no score yet.** `evaluation/ask_model.py` is ready to ask it about 100 of
-  these logs. Until then, nothing here shows that it is better than the rules.
 - On the first 40 repositories, the tool solved 91.7%. New projects fail in ways that the rules
   don't know.
 - "Sure" is a hint, not a promise: 86% of those logs were solved, and 72% of the others.
 - Of the 83 logs that weren't solved, 28 have their label outside of the step that the tool chose.
+
+`gemini-3.1-flash-lite` was asked once about 100 of these logs, on 27 December 2026. Its instructions
+were tuned on 20 logs of the first 40 repositories and
+[committed before that](https://github.com/Dineshsoni02/why-ci-failed/commit/6acb9fb). On the same 100
+logs:
+
+| Method | Solved | 95% interval | Whole label shown | Lines shown (median) |
+|---|---|---|---|---|
+| Without a language model | 83.0% | 74% to 91% | 68.0% | 30 |
+| The same, but at most 15 lines | 71.0% | 59% to 82% | 40.0% | 15 |
+| With the language model | 83.0% | 74% to 91% | 67.0% | 15 |
+
+- **The model finds the reason as often as the rules, but needs half as many lines.** With about as few
+  lines, the rules solve 12 points less (95% interval: 1 to 23).
+- "Sure" means more here, because the model and the rules have to point to the same place. Of those 82
+  logs, 75 were solved. Of the other 18, only 8 were.
+- Code refused one answer with a line that the model hadn't seen, and left out one sentence with a name
+  that isn't in the log.
+- Only the choice of the lines was scored. Nobody checked the sentences, and each log was asked about
+  only once.
 
 LogChunks has no logs of GitHub Actions. On 68 failed jobs of 37 public repositories (26 December
 2026), the tool found the step that GitHub reports as failed in 67. In the other one, an earlier
@@ -93,9 +111,10 @@ step had failed with `continue-on-error`. Whether the right lines are shown wasn
 These commands compute the numbers in [evaluation/results](evaluation/results) again:
 
 ```sh
-uv run python -m evaluation.download      # 24 MB from Zenodo
-uv run python -m evaluation.score final   # or tuning, for the first 40 repositories
-uv run python -m evaluation.github_steps  # takes the newest runs, so the result changes
+uv run python -m evaluation.download         # 24 MB from Zenodo
+uv run python -m evaluation.score final      # or tuning, for the first 40 repositories
+uv run python -m evaluation.ask_model final  # the model's saved answers, without a key
+uv run python -m evaluation.github_steps     # takes the newest runs, so the result changes
 ```
 
 ## Limits
