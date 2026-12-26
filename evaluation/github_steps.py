@@ -68,9 +68,11 @@ def failed_jobs(repository: str) -> Iterator[Json]:
     for run_id in newest.values():
         jobs = gh_lines(f"{runs}/{run_id}/jobs?per_page=100", ".jobs[]")
         failed = [job for job in jobs if any(is_failed(step) for step in job["steps"])]
-        if failed and found < WORKFLOWS:
-            found += 1
+        if failed:
             yield failed[0]
+            found += 1
+        if found == WORKFLOWS:
+            return
 
 
 def gh_lines(path: str, query: str) -> list[Json]:
