@@ -16,13 +16,28 @@
    "interval_to": 1.0,
    "whole_label_shown": 0.65,
    "median_lines_shown": 30.0
+  },
+  "Without, at most 15 lines": {
+   "logs": 20,
+   "solved": 0.85,
+   "interval_from": 0.7,
+   "interval_to": 1.0,
+   "whole_label_shown": 0.45,
+   "median_lines_shown": 15.0
   }
  },
- "gain": -0.05,
- "interval_of_the_gain": [
-  -0.2,
-  0.1
- ],
+ "gain_of_the_model": {
+  "over: Without": {
+   "gain": -0.05,
+   "interval_from": -0.2,
+   "interval_to": 0.1
+  },
+  "over: Without, at most 15 lines": {
+   "gain": 0.05,
+   "interval_from": 0.0,
+   "interval_to": 0.15
+  }
+ },
  "confidence": {
   "sure": {
    "logs": 16,

@@ -16,6 +16,7 @@ from pathlib import Path
 
 from evaluation.labels import LabelledLog, read_labelled_logs
 from evaluation.measure import interval
+from evaluation.methods import half_a_screen
 from evaluation.saved_answers import Pace, SavedAnswers, UnfinishedError
 from evaluation.score import RESULTS, TABLE_HEAD, Result, judge, share, summary, table_row
 from evaluation.split import one_per_repository, read_split
@@ -29,12 +30,18 @@ TIME_LIMIT = 180
 WAITS = (10, 30, 60)
 
 
+WITH_MODEL = "With the language model"
+WITHOUT = "Without"
+WITHOUT_SHORT = "Without, at most 15 lines"
+"""For a fair comparison, because a model shows fewer lines."""
+
+
 @dataclass(frozen=True)
 class Outcome:
     log: LabelledLog
     found: Explanation
-    with_model: Result
-    without: Result
+    results: Mapping[str, Result]
+    """By method."""
 
 
 def main() -> None:
@@ -83,8 +90,12 @@ def read_part(part: str) -> tuple[list[LabelledLog], Mapping[str, Clues]]:
 
 def try_out(log: LabelledLog, clues: Clues, model: Answers) -> Outcome:
     found = explain_step(clues, model)
-    without = explain_step(clues, None)
-    return Outcome(log, found, judge(log, numbers(found)), judge(log, numbers(without)))
+    shown = {
+        WITH_MODEL: numbers(found),
+        WITHOUT: numbers(explain_step(clues, None)),
+        WITHOUT_SHORT: half_a_screen(log.lines, clues),
+    }
+    return Outcome(log, found, {name: judge(log, lines) for name, lines in shown.items()})
 
 
 def numbers(found: Explanation) -> list[int]:
@@ -93,20 +104,17 @@ def numbers(found: Explanation) -> list[int]:
 
 def score(outcomes: Sequence[Outcome]) -> dict[str, object]:
     methods = {
-        "With the language model": summary([outcome.with_model for outcome in outcomes]),
-        "Without": summary([outcome.without for outcome in outcomes]),
+        name: summary([outcome.results[name] for outcome in outcomes])
+        for name in (WITH_MODEL, WITHOUT, WITHOUT_SHORT)
     }
     print(TABLE_HEAD)
     for name, result in methods.items():
         print(table_row(name, result))
 
-    gains = [
-        (outcome.log.repository, outcome.with_model.solved - outcome.without.solved)
-        for outcome in outcomes
-    ]
     figures = {
-        "gain": round(sum(gain for _, gain in gains) / len(gains), 3),
-        "interval_of_the_gain": [round(end, 3) for end in interval(gains)],
+        "gain_of_the_model": {
+            f"over: {name}": gain(outcomes, name) for name in (WITHOUT, WITHOUT_SHORT)
+        },
         "confidence": {
             name: confidence([outcome for outcome in outcomes if outcome.found.sure == sure])
             for name, sure in (("sure", True), ("not sure", False))
@@ -118,8 +126,24 @@ def score(outcomes: Sequence[Outcome]) -> dict[str, object]:
     return {"methods": methods} | figures | {"logs": [details(outcome) for outcome in outcomes]}
 
 
+def gain(outcomes: Sequence[Outcome], other: str) -> dict[str, float]:
+    gains = [
+        (
+            outcome.log.repository,
+            outcome.results[WITH_MODEL].solved - outcome.results[other].solved,
+        )
+        for outcome in outcomes
+    ]
+    low, high = interval(gains)
+    return {
+        "gain": round(sum(gain for _, gain in gains) / len(gains), 3),
+        "interval_from": round(low, 3),
+        "interval_to": round(high, 3),
+    }
+
+
 def confidence(outcomes: Sequence[Outcome]) -> dict[str, float]:
-    right = [outcome.with_model.solved for outcome in outcomes]
+    right = [outcome.results[WITH_MODEL].solved for outcome in outcomes]
     return {"logs": len(right), "solved": share(right)} if right else {"logs": 0}
 
 
@@ -127,8 +151,8 @@ def details(outcome: Outcome) -> dict[str, object]:
     found = outcome.found
     return {
         "log": outcome.log.name,
-        "solved": outcome.with_model.solved,
-        "solved_without": outcome.without.solved,
+        "solved": outcome.results[WITH_MODEL].solved,
+        "solved_without": outcome.results[WITHOUT].solved,
         "lines": [found.first, found.last],
         "kind": found.kind,
         "sure": found.sure,

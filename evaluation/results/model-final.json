@@ -1,0 +1,1355 @@
+{
+ "model": "gemini-3.1-flash-lite",
+ "methods": {
+  "With the language model": {
+   "logs": 100,
+   "solved": 0.83,
+   "interval_from": 0.739,
+   "interval_to": 0.907,
+   "whole_label_shown": 0.67,
+   "median_lines_shown": 15.0
+  },
+  "Without": {
+   "logs": 100,
+   "solved": 0.83,
+   "interval_from": 0.74,
+   "interval_to": 0.911,
+   "whole_label_shown": 0.68,
+   "median_lines_shown": 30.0
+  },
+  "Without, at most 15 lines": {
+   "logs": 100,
+   "solved": 0.71,
+   "interval_from": 0.594,
+   "interval_to": 0.817,
+   "whole_label_shown": 0.4,
+   "median_lines_shown": 15.0
+  }
+ },
+ "gain_of_the_model": {
+  "over: Without": {
+   "gain": 0.0,
+   "interval_from": -0.089,
+   "interval_to": 0.078
+  },
+  "over: Without, at most 15 lines": {
+   "gain": 0.12,
+   "interval_from": 0.01,
+   "interval_to": 0.23
+  }
+ },
+ "confidence": {
+  "sure": {
+   "logs": 82,
+   "solved": 0.915
+  },
+  "not sure": {
+   "logs": 18,
+   "solved": 0.444
+  }
+ },
+ "refused_answers": 1,
+ "left_out_sentences": 1,
+ "logs": [
+  {
+   "log": "C#/powershell@PowerShell/failed/535985298.log",
+   "solved": true,
+   "solved_without": true,
+   "lines": [
+    852,
+    862
+   ],
+   "kind": "build",
+   "sure": true,
+   "sentence": "The compiler error `CS0246` occurred in `TestJsonCommand.cs` because the type `JsonSchema4` could not be found during the build process.",
+   "how": "The language model gemini-3.1-flash-lite chose these lines."
+  },
+  {
+   "log": "C#/powershell@PowerShell/failed/535987243.log",
+   "solved": false,
+   "solved_without": true,
+   "lines": [
+    950,
+    955
+   ],
+   "kind": "dependency",
+   "sure": false,
+   "sentence": "The build failed with `error NU1605` because of a detected package downgrade for `System.Data.SqlClient` from `4.6.1` to `4.5.1`.",
+   "how": "The language model gemini-3.1-flash-lite chose these lines."
+  },
+  {
+   "log": "C#/powershell@PowerShell/failed/547432425.log",
+   "solved": true,
+   "solved_without": true,
+   "lines": [
+    958,
+    978
+   ],
+   "kind": "build",
+   "sure": true,
+   "sentence": "The build failed because `dotnet restore` detected a package downgrade of `PackageManagement` from `1.4.0` to `1.1.7.2` in `/home/travis/build/PowerShell/PowerShell/src/Modules/PSGalleryModules.csproj`.",
+   "how": "The language model gemini-3.1-flash-lite chose these lines."
+  },
+  {
+   "log": "C++/bitcoin@bitcoin/failed/567118690.log",
+   "solved": true,
+   "solved_without": true,
+   "lines": [
+    357,
+    363
+   ],
+   "kind": "style check",
+   "sure": true,
+   "sentence": "The file `src/test/test_framework/util.h` is missing the expected include guard, causing a failure in `test/lint/lint-include-guards.sh`.",
+   "how": "The language model gemini-3.1-flash-lite chose these lines. Texts that look like secrets were taken out before: 16."
+  },
+  {
+   "log": "C++/bitcoin@bitcoin/failed/567191495.log",
+   "solved": false,
+   "solved_without": false,
+   "lines": [
+    3144,
+    3157
+   ],
+   "kind": "test",
+   "sure": false,
+   "sentence": "The test `feature_shutdown.py` failed because the node returned a non-zero exit code `-6` during the shutdown process.",
+   "how": "The language model gemini-3.1-flash-lite chose these lines."
+  },
+  {
+   "log": "C/git@git/failed/565119978.log",
+   "solved": true,
+   "solved_without": true,
+   "lines": [
+    3134,
+    3143
+   ],
+   "kind": "build",
+   "sure": true,
+   "sentence": "The `trace_schema_validator` command failed because it was called with the incorrect flag `trace2_event_file` instead of `-trace2-event-file`.",
+   "how": "The language model gemini-3.1-flash-lite chose these lines."
+  },
+  {
+   "log": "C/git@git/failed/565956904.log",
+   "solved": false,
+   "solved_without": false,
+   "lines": [
+    1844,
+    1847
+   ],
+   "kind": "test",
+   "sure": true,
+   "sentence": "The test `t9502-gitweb-standalone-parse-output.sh` failed because it had `1` failed test and did not output a proper TAP plan.",
+   "how": "The language model gemini-3.1-flash-lite chose these lines."
+  },
+  {
+   "log": "C/git@git/failed/566701284.log",
+   "solved": true,
+   "solved_without": false,
+   "lines": [
+    1257,
+    1259
+   ],
+   "kind": "test",
+   "sure": false,
+   "sentence": "The test `t9806-git-p4-options.sh` failed with a `Dubious` return status and only 4 out of 5 subtests passed.",
+   "how": "The language model gemini-3.1-flash-lite chose these lines."
+  },
+  {
+   "log": "CSS/jgthms@bulma/failed/513332094.log",
+   "solved": true,
+   "solved_without": true,
+   "lines": [
+    490,
+    495
+   ],
+   "kind": "test",
+   "sure": true,
+   "sentence": "The SASS compilation failed due to an `Undefined variable: \"$dropdown-divider-background-color-dark\"` in `sass/components/dropdown.sass` at line 98.",
+   "how": "The language model gemini-3.1-flash-lite chose these lines."
+  },
+  {
+   "log": "CSS/jgthms@bulma/failed/534209066.log",
+   "solved": true,
+   "solved_without": true,
+   "lines": [
+    494,
+    497
+   ],
+   "kind": "build",
+   "sure": true,
+   "sentence": "The `test/sass-compile-tester.sh` script failed because of inconsistent indentation on line 9 of `sass/layout/footer.sass`.",
+   "how": "The language model gemini-3.1-flash-lite chose these lines."
+  },
+  {
+   "log": "CSS/twbs@bootstrap/failed/566979072.log",
+   "solved": true,
+   "solved_without": true,
+   "lines": [
+    961,
+    972
+   ],
+   "kind": "test",
+   "sure": true,
+   "sentence": "`Chrome Mobile 74.0.3729 (Android 8.0.0)` disconnected during testing, causing the `js-test-karma` script to fail with exit code `1`.",
+   "how": "The language model gemini-3.1-flash-lite chose these lines."
+  },
+  {
+   "log": "CSS/twbs@bootstrap/failed/567309401.log",
+   "solved": true,
+   "solved_without": true,
+   "lines": [
+    309,
+    321
+   ],
+   "kind": "style check",
+   "sure": true,
+   "sentence": "The `css-lint-vars` script failed because the variable `$bd-warning` is not being used in the project.",
+   "how": "The language model gemini-3.1-flash-lite chose these lines."
+  },
+  {
+   "log": "Clojure/LightTable@LightTable/failed/557182503.log",
+   "solved": true,
+   "solved_without": true,
+   "lines": [
+    518,
+    520
+   ],
+   "kind": "build",
+   "sure": true,
+   "sentence": "The shell script `install-jdk.sh` was not found at the path `/home/travis/build/LightTable/LightTable/install-jdk.sh` during the build process.",
+   "how": "The language model gemini-3.1-flash-lite chose these lines."
+  },
+  {
+   "log": "Clojure/LightTable@LightTable/failed/557187552.log",
+   "solved": true,
+   "solved_without": true,
+   "lines": [
+    518,
+    520
+   ],
+   "kind": "build",
+   "sure": true,
+   "sentence": "The script `$TRAVIS_BUILD_DIR/install-jdk.sh` failed with exit code `126` due to a `Permission denied` error.",
+   "how": "The language model gemini-3.1-flash-lite chose these lines."
+  },
+  {
+   "log": "CoffeeScript/postcss@autoprefixer/failed/462651213.log",
+   "solved": true,
+   "solved_without": true,
+   "lines": [
+    597,
+    600
+   ],
+   "kind": "build",
+   "sure": true,
+   "sentence": "The `Package size limit` was exceeded by `934 B`, as the `Package size` of `103.91 KB` surpassed the `103 KB` limit.",
+   "how": "The language model gemini-3.1-flash-lite chose these lines."
+  },
+  {
+   "log": "CoffeeScript/postcss@autoprefixer/failed/502902139.log",
+   "solved": true,
+   "solved_without": true,
+   "lines": [
+    467,
+    472
+   ],
+   "kind": "test",
+   "sure": true,
+   "sentence": "The test suite failed due to a `TypeError` while attempting to assign to the read-only property `Symbol(Symbol.toStringTag)` of the `process` object.",
+   "how": "The language model gemini-3.1-flash-lite chose these lines."
+  },
+  {
+   "log": "Elixir/h4cc@awesome-elixir/failed/506226859.log",
+   "solved": true,
+   "solved_without": true,
+   "lines": [
+    1934,
+    1941
+   ],
+   "kind": "test",
+   "sure": true,
+   "sentence": "The check `check.exs` failed because the entries `exjprop` and `ex_progress` are not in the required alphabetic order.",
+   "how": "The language model gemini-3.1-flash-lite chose these lines."
+  },
+  {
+   "log": "Elixir/h4cc@awesome-elixir/failed/508448705.log",
+   "solved": true,
+   "solved_without": true,
+   "lines": [
+    1935,
+    1942
+   ],
+   "kind": "test",
+   "sure": true,
+   "sentence": "The `mix run check.exs` script failed because items `thumbor_client` and `thumbnex` were not in alphabetical order.",
+   "how": "The language model gemini-3.1-flash-lite chose these lines."
+  },
+  {
+   "log": "Erlang/processone@ejabberd/failed/554568247.log",
+   "solved": false,
+   "solved_without": false,
+   "lines": [
+    1651,
+    1655
+   ],
+   "kind": "build",
+   "sure": true,
+   "sentence": "The `xref` check failed because `mod_muc` calls `mod_muc_sup` functions that are not defined in the application.",
+   "how": "The language model gemini-3.1-flash-lite chose these lines."
+  },
+  {
+   "log": "Erlang/processone@ejabberd/failed/570754006.log",
+   "solved": false,
+   "solved_without": false,
+   "lines": [
+    484,
+    492
+   ],
+   "kind": "network",
+   "sure": true,
+   "sentence": "The build failed because `git clone` could not connect to `github.com` port 443 while fetching `stringprep` due to a connection timeout.",
+   "how": "The language model gemini-3.1-flash-lite chose these lines."
+  },
+  {
+   "log": "Go/avelino@awesome-go/failed/554941726.log",
+   "solved": true,
+   "solved_without": true,
+   "lines": [
+    4492,
+    4493
+   ],
+   "kind": "test",
+   "sure": true,
+   "sentence": "The test `TestSeparator` failed at `repo_test.go:75` because an entry did not follow the required format `* [link] - description.`.",
+   "how": "The language model gemini-3.1-flash-lite chose these lines."
+  },
+  {
+   "log": "Go/avelino@awesome-go/failed/560330322.log",
+   "solved": true,
+   "solved_without": false,
+   "lines": [
+    693,
+    703
+   ],
+   "kind": "test",
+   "sure": false,
+   "sentence": "The test `TestAlpha/Libraries_for_developing_GraphQL_servers_in_Go` failed because the items are in the wrong order in `repo_test.go` on line `131`.",
+   "how": "The language model gemini-3.1-flash-lite chose these lines."
+  },
+  {
+   "log": "Go/ethereum@go-ethereum/failed/566644156.log",
+   "solved": true,
+   "solved_without": true,
+   "lines": [
+    584,
+    591
+   ],
+   "kind": "test",
+   "sure": true,
+   "sentence": "The test `TestSimulation` failed because `listen udp 127.0.0.1:41777` returned `bind: address already in use` error.",
+   "how": "The language model gemini-3.1-flash-lite chose these lines. Texts that look like secrets were taken out before: 1."
+  },
+  {
+   "log": "Go/ethereum@go-ethereum/failed/566991375.log",
+   "solved": true,
+   "solved_without": true,
+   "lines": [
+    575,
+    579
+   ],
+   "kind": "test",
+   "sure": true,
+   "sentence": "The `TestClientNotificationStorm` test in `github.com/ethereum/go-ethereum/rpc` failed because it did not receive the expected error.",
+   "how": "The language model gemini-3.1-flash-lite chose these lines. Texts that look like secrets were taken out before: 1."
+  },
+  {
+   "log": "Go/getlantern@lantern/failed/519285064.log",
+   "solved": true,
+   "solved_without": true,
+   "lines": [
+    2611,
+    2634
+   ],
+   "kind": "test",
+   "sure": true,
+   "sentence": "The tests `TestParallelPreferChained` and `TestChainedThenFronted` failed with an `Unexpected response` error.",
+   "how": "The language model gemini-3.1-flash-lite chose these lines."
+  },
+  {
+   "log": "Go/getlantern@lantern/failed/525179932.log",
+   "solved": true,
+   "solved_without": true,
+   "lines": [
+    2617,
+    2640
+   ],
+   "kind": "test",
+   "sure": true,
+   "sentence": "The tests `TestParallelPreferChained` and `TestChainedThenFronted` failed with `Unexpected response` errors.",
+   "how": "The language model gemini-3.1-flash-lite chose these lines. Texts that look like secrets were taken out before: 1."
+  },
+  {
+   "log": "Go/getlantern@lantern/failed/548427808.log",
+   "solved": true,
+   "solved_without": true,
+   "lines": [
+    2615,
+    2619
+   ],
+   "kind": "test",
+   "sure": true,
+   "sentence": "The test `TestParallelPreferChained` failed with the message `Unexpected response` because the expected value was not true.",
+   "how": "The language model gemini-3.1-flash-lite chose these lines."
+  },
+  {
+   "log": "HTML/google@web-starter-kit/failed/348097360.log",
+   "solved": true,
+   "solved_without": true,
+   "lines": [
+    3228,
+    3241
+   ],
+   "kind": "style check",
+   "sure": true,
+   "sentence": "The `eslint` command reported 3 errors, including `no-extra-semi` and `no-unused-vars` in files within `gulp-tasks`.",
+   "how": "The language model gemini-3.1-flash-lite chose these lines."
+  },
+  {
+   "log": "HTML/google@web-starter-kit/failed/411570811.log",
+   "solved": true,
+   "solved_without": true,
+   "lines": [
+    457,
+    486
+   ],
+   "kind": "build",
+   "sure": true,
+   "sentence": "The build failed because `git status` indicated that the working directory was not clean after running `gulp`.",
+   "how": "The language model gemini-3.1-flash-lite chose these lines."
+  },
+  {
+   "log": "HTML/google@web-starter-kit/failed/537108381.log",
+   "solved": true,
+   "solved_without": true,
+   "lines": [
+    468,
+    497
+   ],
+   "kind": "build",
+   "sure": true,
+   "sentence": "The build failed because `git status` indicated that the working directory was not clean after running `gulp`.",
+   "how": "The language model gemini-3.1-flash-lite chose these lines."
+  },
+  {
+   "log": "Java/ReactiveX@RxJava/failed/565366738.log",
+   "solved": true,
+   "solved_without": true,
+   "lines": [
+    399,
+    403
+   ],
+   "kind": "test",
+   "sure": true,
+   "sentence": "The test `io.reactivex.internal.operators.observable.ObservableRefCountAltTest.publishNoLeak` failed with an `AssertionError` indicating a memory leak.",
+   "how": "The language model gemini-3.1-flash-lite chose these lines."
+  },
+  {
+   "log": "Java/ReactiveX@RxJava/failed/565371172.log",
+   "solved": true,
+   "solved_without": true,
+   "lines": [
+    399,
+    403
+   ],
+   "kind": "test",
+   "sure": true,
+   "sentence": "The test `io.reactivex.internal.operators.observable.ObservableRefCountAltTest > publishNoLeak` failed with a `java.lang.AssertionError` indicating a memory leak.",
+   "how": "The language model gemini-3.1-flash-lite chose these lines."
+  },
+  {
+   "log": "Java/iluwatar@java-design-patterns/failed/564609653.log",
+   "solved": false,
+   "solved_without": false,
+   "lines": [
+    392,
+    398
+   ],
+   "kind": "test",
+   "sure": true,
+   "sentence": "The `htmlproofer` tool found 3 failures, including broken internal links and missing external resources like `http://www.cs.wustl.edu/~schmidt/PDF/PLoP-95.pdf`.",
+   "how": "The language model gemini-3.1-flash-lite chose these lines."
+  },
+  {
+   "log": "Java/iluwatar@java-design-patterns/failed/565659321.log",
+   "solved": true,
+   "solved_without": true,
+   "lines": [
+    728,
+    736
+   ],
+   "kind": "test",
+   "sure": true,
+   "sentence": "The `htmlproofer` check found 4 failures, including missing internal files and broken external links in the generated `_site` directory.",
+   "how": "The language model gemini-3.1-flash-lite chose these lines."
+  },
+  {
+   "log": "JavaScript/FreeCodeCamp@freecodecamp/failed/566117171.log",
+   "solved": true,
+   "solved_without": true,
+   "lines": [
+    624,
+    628
+   ],
+   "kind": "test",
+   "sure": true,
+   "sentence": "The test `Check challenges` failed with a `ValidationError: \"forumTopicId\" is not allowed` while validating the challenge `Add a Text Alternative to Images for Visually Impaired Accessibility`.",
+   "how": "The language model gemini-3.1-flash-lite chose these lines."
+  },
+  {
+   "log": "JavaScript/FreeCodeCamp@freecodecamp/failed/566340236.log",
+   "solved": true,
+   "solved_without": true,
+   "lines": [
+    625,
+    632
+   ],
+   "kind": "test",
+   "sure": true,
+   "sentence": "The test for `Use Recursion to Create a Range of Numbers` failed because `assert.deepStrictEqual` is not a function.",
+   "how": "The language model gemini-3.1-flash-lite chose these lines."
+  },
+  {
+   "log": "JavaScript/airbnb@javascript/failed/543923279.log",
+   "solved": true,
+   "solved_without": true,
+   "lines": [
+    581,
+    581
+   ],
+   "kind": "test",
+   "sure": true,
+   "sentence": "The log says: not ok 6 no errors",
+   "how": "These lines were found without a language model, because the model chose line 672, which it had never seen. The explanation seems to start at the marked line."
+  },
+  {
+   "log": "JavaScript/airbnb@javascript/failed/556126724.log",
+   "solved": true,
+   "solved_without": true,
+   "lines": [
+    530,
+    546
+   ],
+   "kind": "style check",
+   "sure": true,
+   "sentence": "The `npm run lint` script failed because `markdownlint` found multiple rule violations in `react/README.md` regarding bare URLs and ordered list prefixes.",
+   "how": "The language model gemini-3.1-flash-lite chose these lines."
+  },
+  {
+   "log": "JavaScript/airbnb@javascript/failed/562099876.log",
+   "solved": true,
+   "solved_without": true,
+   "lines": [
+    252,
+    267
+   ],
+   "kind": "test",
+   "sure": true,
+   "sentence": "Multiple files failed the `indent_char` check, as they were found with a setting of `  ` instead of the expected `    `.",
+   "how": "The language model gemini-3.1-flash-lite chose these lines."
+  },
+  {
+   "log": "Lisp/emacs-tw@awesome-emacs/failed/537024011.log",
+   "solved": true,
+   "solved_without": true,
+   "lines": [
+    1047,
+    1057
+   ],
+   "kind": "test",
+   "sure": true,
+   "sentence": "The `awesome_bot` check failed because it encountered bad URIs and unexpected HTTP redirects in `README.org`.",
+   "how": "The language model gemini-3.1-flash-lite chose these lines."
+  },
+  {
+   "log": "Lisp/emacs-tw@awesome-emacs/failed/547360333.log",
+   "solved": true,
+   "solved_without": true,
+   "lines": [
+    837,
+    837
+   ],
+   "kind": "build",
+   "sure": true,
+   "sentence": "The `emacs` executable failed to start because it could not find the shared library `libgnutls.so.26`.",
+   "how": "The language model gemini-3.1-flash-lite chose these lines."
+  },
+  {
+   "log": "Lisp/emacs-tw@awesome-emacs/failed/547370322.log",
+   "solved": true,
+   "solved_without": true,
+   "lines": [
+    906,
+    906
+   ],
+   "kind": "dependency",
+   "sure": true,
+   "sentence": "The `emacs` binary failed to load because the shared library `libgnutls.so.26` is missing from the system.",
+   "how": "The language model gemini-3.1-flash-lite chose these lines."
+  },
+  {
+   "log": "Lisp/syl20bnr@spacemacs/failed/401963443.log",
+   "solved": true,
+   "solved_without": true,
+   "lines": [
+    524,
+    548
+   ],
+   "kind": "style check",
+   "sure": true,
+   "sentence": "The documentation formatting check failed because the file `layers/+lang/ruby/README.org` contains unformatted tables that require manual changes.",
+   "how": "The language model gemini-3.1-flash-lite chose these lines."
+  },
+  {
+   "log": "Lisp/syl20bnr@spacemacs/failed/423196443.log",
+   "solved": true,
+   "solved_without": true,
+   "lines": [
+    537,
+    553
+   ],
+   "kind": "style check",
+   "sure": true,
+   "sentence": "The documentation format check failed and requires applying changes to `layers/+lang/elm/README.org` as shown by the diff output.",
+   "how": "The language model gemini-3.1-flash-lite chose these lines."
+  },
+  {
+   "log": "Lisp/syl20bnr@spacemacs/failed/425035597.log",
+   "solved": true,
+   "solved_without": true,
+   "lines": [
+    538,
+    554
+   ],
+   "kind": "style check",
+   "sure": true,
+   "sentence": "The file `layers/+music/spotify/README.org` requires formatting changes, causing the command `.travisci/test.sh` to exit with status 2.",
+   "how": "The language model gemini-3.1-flash-lite chose these lines."
+  },
+  {
+   "log": "Lua/cmusatyalab@openface/failed/204084833.log",
+   "solved": true,
+   "solved_without": true,
+   "lines": [
+    375,
+    388
+   ],
+   "kind": "test",
+   "sure": true,
+   "sentence": "The tests failed because `cv2` could not be imported, indicating the OpenCV dependency is missing in the environment.",
+   "how": "The language model gemini-3.1-flash-lite chose these lines."
+  },
+  {
+   "log": "Lua/cmusatyalab@openface/failed/225393266.log",
+   "solved": true,
+   "solved_without": true,
+   "lines": [
+    391,
+    404
+   ],
+   "kind": "test",
+   "sure": true,
+   "sentence": "The tests failed because `cv2` could not be imported, indicating the OpenCV library is missing.",
+   "how": "The language model gemini-3.1-flash-lite chose these lines."
+  },
+  {
+   "log": "Objective-C/dkhamsing@open-source-ios-apps/failed/561971122.log",
+   "solved": true,
+   "solved_without": true,
+   "lines": [
+    5177,
+    5201
+   ],
+   "kind": "test",
+   "sure": true,
+   "sentence": "The build failed because `awesome_bot` found multiple broken links, including a `404` error for `https://preyproject.com/img/home/report-simple-2.png` and several others.",
+   "how": "The language model gemini-3.1-flash-lite chose these lines. Texts that look like secrets were taken out before: 8."
+  },
+  {
+   "log": "Objective-C/dkhamsing@open-source-ios-apps/failed/562351363.log",
+   "solved": true,
+   "solved_without": true,
+   "lines": [
+    5169,
+    5191
+   ],
+   "kind": "test",
+   "sure": true,
+   "sentence": "The tool `awesome_bot` reported broken links, specifically a `404` error for `https://preyproject.com/img/home/report-simple-2.png` and `https://github.com/mssun/passforios/raw/master/img/preview.gif`.",
+   "how": "The language model gemini-3.1-flash-lite chose these lines. Texts that look like secrets were taken out before: 8."
+  },
+  {
+   "log": "Objective-C/dkhamsing@open-source-ios-apps/failed/562475166.log",
+   "solved": true,
+   "solved_without": true,
+   "lines": [
+    5172,
+    5196
+   ],
+   "kind": "test",
+   "sure": true,
+   "sentence": "The link `https://preyproject.com/img/home/report-simple-2.png` returned a `404` error, causing `awesome_bot` to exit with code `1`.",
+   "how": "The language model gemini-3.1-flash-lite chose these lines. Texts that look like secrets were taken out before: 8."
+  },
+  {
+   "log": "PHP/composer@composer/failed/547593737.log",
+   "solved": true,
+   "solved_without": true,
+   "lines": [
+    687,
+    711
+   ],
+   "kind": "test",
+   "sure": true,
+   "sentence": "The `Composer\\Test\\InstallerTest` failed two integration tests because the error output did not match the expected format in `tests/Composer/Test/InstallerTest.php`.",
+   "how": "The language model gemini-3.1-flash-lite chose these lines."
+  },
+  {
+   "log": "PHP/composer@composer/failed/551282890.log",
+   "solved": true,
+   "solved_without": true,
+   "lines": [
+    422,
+    446
+   ],
+   "kind": "test",
+   "sure": true,
+   "sentence": "The test `Composer\\Test\\Repository\\ComposerRepositoryTest` failed because `Composer\\Repository\\ComposerRepository::__construct` was called without the required fourth argument, `Composer\\Util\\HttpDownloader`.",
+   "how": "The language model gemini-3.1-flash-lite chose these lines."
+  },
+  {
+   "log": "PHP/composer@composer/failed/567101801.log",
+   "solved": true,
+   "solved_without": true,
+   "lines": [
+    433,
+    441
+   ],
+   "kind": "test",
+   "sure": true,
+   "sentence": "A `PHP Fatal error` occurred because class `Composer\\Util\\Response` was not found in `/home/travis/build/composer/composer/src/Composer/Util/RemoteFilesystem.php` on line `286` during `tests/Composer/Test/Util`.",
+   "how": "The language model gemini-3.1-flash-lite chose these lines."
+  },
+  {
+   "log": "PHP/symfony@symfony/failed/566997029.log",
+   "solved": true,
+   "solved_without": true,
+   "lines": [
+    2603,
+    2606
+   ],
+   "kind": "dependency",
+   "sure": true,
+   "sentence": "The requested package `symfony/phpunit-bridge` `4.4@dev` could not be resolved to an installable set of packages by `composer`.",
+   "how": "The language model gemini-3.1-flash-lite chose these lines."
+  },
+  {
+   "log": "PHP/symfony@symfony/failed/567025178.log",
+   "solved": false,
+   "solved_without": false,
+   "lines": [
+    6061,
+    6073
+   ],
+   "kind": "test",
+   "sure": false,
+   "sentence": "The `PHPUnit 6.5.14` test suite for `Symfony SecurityBundle` passed successfully with `231 tests` and `679 assertions` executed in `13.35 seconds`.",
+   "how": "The language model gemini-3.1-flash-lite chose these lines."
+  },
+  {
+   "log": "Perl/major@MySQLTuner-perl/failed/398217092.log",
+   "solved": true,
+   "solved_without": true,
+   "lines": [
+    546,
+    552
+   ],
+   "kind": "style check",
+   "sure": true,
+   "sentence": "The `perlcritic mysqltuner.pl` command failed with exit code `2` after reporting multiple policy violations in the Perl code.",
+   "how": "The language model gemini-3.1-flash-lite chose these lines."
+  },
+  {
+   "log": "Perl/major@MySQLTuner-perl/failed/400483306.log",
+   "solved": true,
+   "solved_without": true,
+   "lines": [
+    554,
+    560
+   ],
+   "kind": "style check",
+   "sure": true,
+   "sentence": "The `perlcritic` tool exited with code `2` after reporting violations and a deprecation warning in `mysqltuner.pl` and related policy files.",
+   "how": "The language model gemini-3.1-flash-lite chose these lines."
+  },
+  {
+   "log": "Perl/major@MySQLTuner-perl/failed/431782730.log",
+   "solved": true,
+   "solved_without": true,
+   "lines": [
+    610,
+    611
+   ],
+   "kind": "style check",
+   "sure": true,
+   "sentence": "The command `perlcritic` failed because it could not find the file or directory `mysqltuner.pl`.",
+   "how": "The language model gemini-3.1-flash-lite chose these lines."
+  },
+  {
+   "log": "Perl/sjdy521@Mojo-Webqq/failed/367594701.log",
+   "solved": true,
+   "solved_without": true,
+   "lines": [
+    570,
+    573
+   ],
+   "kind": "test",
+   "sure": true,
+   "sentence": "The test `t/https.t` failed with a `Connection error: Connect timeout` and exited with status `115` before running any subtests.",
+   "how": "The language model gemini-3.1-flash-lite chose these lines."
+  },
+  {
+   "log": "Perl/sjdy521@Mojo-Webqq/failed/373752512.log",
+   "solved": true,
+   "solved_without": true,
+   "lines": [
+    562,
+    564
+   ],
+   "kind": "test",
+   "sure": true,
+   "sentence": "The test `t/https.t` failed due to a `Connection error: Connect timeout` at line 17, causing the test to exit with status `115`.",
+   "how": "The language model gemini-3.1-flash-lite chose these lines."
+  },
+  {
+   "log": "PowerShell/pester@Pester/failed/555401304.log",
+   "solved": false,
+   "solved_without": true,
+   "lines": [
+    398,
+    408
+   ],
+   "kind": "test",
+   "sure": false,
+   "sentence": "The test execution failed due to a `ParameterBindingException` stating that `AutomationId` is not a recognized parameter in `Pester.RSpec.ts.ps1` at line `22`.",
+   "how": "The language model gemini-3.1-flash-lite chose these lines."
+  },
+  {
+   "log": "PowerShell/pester@Pester/failed/571956551.log",
+   "solved": true,
+   "solved_without": true,
+   "lines": [
+    1832,
+    1855
+   ],
+   "kind": "test",
+   "sure": true,
+   "sentence": "The tests failed because `CommandNotFoundException: The term 'Export-NunitReport' is not recognized as the name of a cmdlet, function, script file, or operable program`.",
+   "how": "The language model gemini-3.1-flash-lite chose these lines."
+  },
+  {
+   "log": "PowerShell/pester@Pester/failed/572257652.log",
+   "solved": true,
+   "solved_without": true,
+   "lines": [
+    1838,
+    1842
+   ],
+   "kind": "test",
+   "sure": true,
+   "sentence": "The test `Should validate test results against the nunit 2.5 schema` failed because the `junit-version` attribute is missing when validating the XML schema.",
+   "how": "The language model gemini-3.1-flash-lite chose these lines."
+  },
+  {
+   "log": "Python/nvbn@thefuck/failed/530361507.log",
+   "solved": true,
+   "solved_without": true,
+   "lines": [
+    2756,
+    2777
+   ],
+   "kind": "test",
+   "sure": true,
+   "sentence": "The `test_readme` test failed because the rule `shoaib` was not found in the `README.md` file.",
+   "how": "The language model gemini-3.1-flash-lite chose these lines."
+  },
+  {
+   "log": "Python/nvbn@thefuck/failed/540934200.log",
+   "solved": true,
+   "solved_without": true,
+   "lines": [
+    2797,
+    2806
+   ],
+   "kind": "test",
+   "sure": true,
+   "sentence": "The test `test_get_new_command` failed because the required `fixture` named `packages` was not found during the setup phase.",
+   "how": "The language model gemini-3.1-flash-lite chose these lines."
+  },
+  {
+   "log": "Python/nvbn@thefuck/failed/540939093.log",
+   "solved": true,
+   "solved_without": true,
+   "lines": [
+    2797,
+    2818
+   ],
+   "kind": "test",
+   "sure": true,
+   "sentence": "The test `test_readme` failed because the rule `nixos_cmd_not_found` was missing from the `README.md` file.",
+   "how": "The language model gemini-3.1-flash-lite chose these lines."
+  },
+  {
+   "log": "Python/vinta@awesome-python/failed/125721156.log",
+   "solved": true,
+   "solved_without": true,
+   "lines": [
+    880,
+    889
+   ],
+   "kind": "test",
+   "sure": true,
+   "sentence": "The `awesome_bot` check failed because several URLs returned errors, such as `500` status codes or `No route to host` connectivity issues.",
+   "how": "The language model gemini-3.1-flash-lite chose these lines. Texts that look like secrets were taken out before: 1."
+  },
+  {
+   "log": "Python/vinta@awesome-python/failed/126281496.log",
+   "solved": false,
+   "solved_without": true,
+   "lines": [
+    878,
+    878
+   ],
+   "kind": "network",
+   "sure": true,
+   "sentence": "The link `http://www.graphviz.org/` failed to connect with a `Connection timed out` error while checking URLs.",
+   "how": "The language model gemini-3.1-flash-lite chose these lines. Texts that look like secrets were taken out before: 1."
+  },
+  {
+   "log": "R/rstudio@shiny/failed/573996615.log",
+   "solved": true,
+   "solved_without": true,
+   "lines": [
+    275,
+    279
+   ],
+   "kind": "build",
+   "sure": true,
+   "sentence": "The script `./tools/checkJSCurrent.sh` failed because `inst/www/shared/shiny.js` and `inst/www/shared/shiny.min.js` were modified and require a rebuild and commit.",
+   "how": "The language model gemini-3.1-flash-lite chose these lines."
+  },
+  {
+   "log": "R/rstudio@shiny/failed/574891057.log",
+   "solved": false,
+   "solved_without": false,
+   "lines": [
+    11958,
+    11962
+   ],
+   "kind": "test",
+   "sure": false,
+   "sentence": "The package build failed with an error in `visibleFunction1` stating `Kaboom!`.",
+   "how": "The language model gemini-3.1-flash-lite chose these lines."
+  },
+  {
+   "log": "R/rstudio@shiny/failed/575511001.log",
+   "solved": true,
+   "solved_without": true,
+   "lines": [
+    267,
+    271
+   ],
+   "kind": "build",
+   "sure": true,
+   "sentence": "The script `./tools/checkJSCurrent.sh` failed because the files `inst/www/shared/shiny.js` and `inst/www/shared/shiny.min.js` were changed but not rebuilt and committed.",
+   "how": "The language model gemini-3.1-flash-lite chose these lines."
+  },
+  {
+   "log": "R/twitter@AnomalyDetection/failed/56908634.log",
+   "solved": true,
+   "solved_without": true,
+   "lines": [
+    870,
+    887
+   ],
+   "kind": "test",
+   "sure": true,
+   "sentence": "The package test runner failed during `test_check(\"AnomalyDetection\")` because `Error: No tests found for AnomalyDetection` and execution halted.",
+   "how": "The language model gemini-3.1-flash-lite chose these lines."
+  },
+  {
+   "log": "R/twitter@AnomalyDetection/failed/74708143.log",
+   "solved": true,
+   "solved_without": true,
+   "lines": [
+    1470,
+    1478
+   ],
+   "kind": "test",
+   "sure": true,
+   "sentence": "The test `test-ts.R` failed at line `29` because `AnomalyDetectionTs` threw an error during execution.",
+   "how": "The language model gemini-3.1-flash-lite chose these lines."
+  },
+  {
+   "log": "Ruby/discourse@discourse/failed/565586706.log",
+   "solved": false,
+   "solved_without": false,
+   "lines": [
+    1015,
+    1029
+   ],
+   "kind": "style check",
+   "sure": true,
+   "sentence": "The log says: 🥊  prettier",
+   "how": "The language model gemini-3.1-flash-lite chose these lines. Its sentence was left out, because the log has no “bash -c ...”."
+  },
+  {
+   "log": "Ruby/discourse@discourse/failed/566356317.log",
+   "solved": true,
+   "solved_without": true,
+   "lines": [
+    8480,
+    8487
+   ],
+   "kind": "test",
+   "sure": true,
+   "sentence": "The test `DistributedMutex allows only one mutex object to have the lock at a time` failed because it expected `10` but got `7`.",
+   "how": "The language model gemini-3.1-flash-lite chose these lines."
+  },
+  {
+   "log": "Ruby/discourse@discourse/failed/566815121.log",
+   "solved": true,
+   "solved_without": false,
+   "lines": [
+    12705,
+    12709
+   ],
+   "kind": "test",
+   "sure": false,
+   "sentence": "The test `date-time-input-range` failed because it produced an assertion error when verifying that `toDate` cannot be before `fromDate`.",
+   "how": "The language model gemini-3.1-flash-lite chose these lines."
+  },
+  {
+   "log": "Ruby/rails@rails/failed/517022106.log",
+   "solved": true,
+   "solved_without": true,
+   "lines": [
+    2680,
+    2687
+   ],
+   "kind": "test",
+   "sure": true,
+   "sentence": "The test `ActionView::HelperInclusionTest#test_helper_class_that_is_being_tested_is_always_included_in_view_instance` failed because of an `undefined method` error when rendering a template.",
+   "how": "The language model gemini-3.1-flash-lite chose these lines."
+  },
+  {
+   "log": "Ruby/rails@rails/failed/517100249.log",
+   "solved": true,
+   "solved_without": true,
+   "lines": [
+    2595,
+    2613
+   ],
+   "kind": "test",
+   "sure": true,
+   "sentence": "The `ApplicationTests::DBConsoleTest` test failed because it expected `sqlite>` but received nothing in `test/application/dbconsole_test.rb`.",
+   "how": "The language model gemini-3.1-flash-lite chose these lines."
+  },
+  {
+   "log": "Ruby/rails@rails/failed/517367909.log",
+   "solved": true,
+   "solved_without": true,
+   "lines": [
+    897,
+    912
+   ],
+   "kind": "test",
+   "sure": true,
+   "sentence": "The test suite failed with a `RuntimeError` in `ClientTest#test_unsubscribe_client` and a `ThreadError` in `ClientTest#test_many_clients` during execution.",
+   "how": "The language model gemini-3.1-flash-lite chose these lines."
+  },
+  {
+   "log": "Scala/akka@akka/failed/562556292.log",
+   "solved": true,
+   "solved_without": true,
+   "lines": [
+    658,
+    677
+   ],
+   "kind": "build",
+   "sure": true,
+   "sentence": "The build failed during `akka-stream` compilation because the deprecated unicode arrow `⇒` was used in `ReactiveStreamsCompliance.scala` and `StreamLayout.scala` instead of `=>`.",
+   "how": "The language model gemini-3.1-flash-lite chose these lines."
+  },
+  {
+   "log": "Scala/akka@akka/failed/563894866.log",
+   "solved": true,
+   "solved_without": false,
+   "lines": [
+    666,
+    690
+   ],
+   "kind": "build",
+   "sure": false,
+   "sentence": "Compilation failed because `akka.actor.typed.Logger` was not found, leading to multiple errors in `akka-persistence-typed`.",
+   "how": "The language model gemini-3.1-flash-lite chose these lines."
+  },
+  {
+   "log": "Scala/akka@akka/failed/565243172.log",
+   "solved": true,
+   "solved_without": true,
+   "lines": [
+    820,
+    823
+   ],
+   "kind": "build",
+   "sure": true,
+   "sentence": "Compilation failed in `akka-bench-jmh` because of a deprecated addition of a number and a String in `FileSourcesScaleBenchmark.scala` at line 38.",
+   "how": "The language model gemini-3.1-flash-lite chose these lines."
+  },
+  {
+   "log": "Scala/scala@scala/failed/566852148.log",
+   "solved": true,
+   "solved_without": true,
+   "lines": [
+    5019,
+    5025
+   ],
+   "kind": "test",
+   "sure": true,
+   "sentence": "The `library/mimaReportBinaryIssues` test failed because `scala-library` has binary compatibility issues, specifically `scala.StringContext.processUnicode` is missing.",
+   "how": "The language model gemini-3.1-flash-lite chose these lines."
+  },
+  {
+   "log": "Scala/scala@scala/failed/567174876.log",
+   "solved": false,
+   "solved_without": false,
+   "lines": [
+    8288,
+    8300
+   ],
+   "kind": "test",
+   "sure": true,
+   "sentence": "The `partest` test suite failed, specifically within the `presentation` category where 1 of 44 tests failed.",
+   "how": "The language model gemini-3.1-flash-lite chose these lines."
+  },
+  {
+   "log": "Shell/Tj@git-extras/failed/525541415.log",
+   "solved": true,
+   "solved_without": true,
+   "lines": [
+    452,
+    455
+   ],
+   "kind": "build",
+   "sure": true,
+   "sentence": "The script `./check_integrity.sh` failed with exit code `1` after skipping `rscp`.",
+   "how": "The language model gemini-3.1-flash-lite chose these lines."
+  },
+  {
+   "log": "Shell/Tj@git-extras/failed/528375040.log",
+   "solved": true,
+   "solved_without": true,
+   "lines": [
+    452,
+    455
+   ],
+   "kind": "build",
+   "sure": true,
+   "sentence": "The script `./check_integrity.sh` failed with exit code `1` after skipping `rscp`.",
+   "how": "The language model gemini-3.1-flash-lite chose these lines."
+  },
+  {
+   "log": "Shell/Tj@git-extras/failed/529606677.log",
+   "solved": true,
+   "solved_without": true,
+   "lines": [
+    454,
+    457
+   ],
+   "kind": "build",
+   "sure": true,
+   "sentence": "The script `./check_integrity.sh` failed with exit code 1 while verifying binary commands.",
+   "how": "The language model gemini-3.1-flash-lite chose these lines."
+  },
+  {
+   "log": "Shell/jwilder@nginx-proxy/failed/565138449.log",
+   "solved": false,
+   "solved_without": true,
+   "lines": [
+    18874,
+    18874
+   ],
+   "kind": "build",
+   "sure": false,
+   "sentence": "The build failed because `nginx.tmpl:229:7` contains a template error with `wrong number of args for not`, causing container startup to fail.",
+   "how": "The language model gemini-3.1-flash-lite chose these lines."
+  },
+  {
+   "log": "Shell/jwilder@nginx-proxy/failed/565363151.log",
+   "solved": false,
+   "solved_without": true,
+   "lines": [
+    18707,
+    18714
+   ],
+   "kind": "build",
+   "sure": false,
+   "sentence": "The `dockergen.1` container failed to start because it was `Unable to parse template` due to an `undefined variable \"$container\"` in `nginx.tmpl`.",
+   "how": "The language model gemini-3.1-flash-lite chose these lines."
+  },
+  {
+   "log": "Shell/jwilder@nginx-proxy/failed/565363656.log",
+   "solved": false,
+   "solved_without": true,
+   "lines": [
+    19073,
+    19077
+   ],
+   "kind": "build",
+   "sure": false,
+   "sentence": "The build failed because `dockergen.1` was unable to parse the template `nginx.tmpl` due to an `undefined variable \"$container\"` at line 130.",
+   "how": "The language model gemini-3.1-flash-lite chose these lines."
+  },
+  {
+   "log": "Swift/Alamofire@Alamofire/failed/556020562.log",
+   "solved": true,
+   "solved_without": false,
+   "lines": [
+    507,
+    526
+   ],
+   "kind": "test",
+   "sure": false,
+   "sentence": "The test `RequestResponseTestCase.testThatAppendingResponseSerializerToCancelledRequestCallsCompletion()` failed because it crashed during execution.",
+   "how": "The language model gemini-3.1-flash-lite chose these lines. Texts that look like secrets were taken out before: 6."
+  },
+  {
+   "log": "Swift/Alamofire@Alamofire/failed/566151224.log",
+   "solved": true,
+   "solved_without": true,
+   "lines": [
+    844,
+    864
+   ],
+   "kind": "test",
+   "sure": true,
+   "sentence": "The test `testThatUploadingMultipartFormDataWhileStreamingFromDiskMonitorsProgress` failed because `XCTAssertEqual` expected `1.0` but received `0.0`.",
+   "how": "The language model gemini-3.1-flash-lite chose these lines. Texts that look like secrets were taken out before: 3."
+  },
+  {
+   "log": "Swift/SwiftyJSON@SwiftyJSON/failed/364917910.log",
+   "solved": true,
+   "solved_without": true,
+   "lines": [
+    1017,
+    1021
+   ],
+   "kind": "build",
+   "sure": false,
+   "sentence": "The `xcodebuild` command failed because it could not find a destination matching the provided specifier `platform=tvOS Simulator,name=Apple TV 1080p`.",
+   "how": "The language model gemini-3.1-flash-lite chose these lines."
+  },
+  {
+   "log": "Swift/SwiftyJSON@SwiftyJSON/failed/431807746.log",
+   "solved": true,
+   "solved_without": true,
+   "lines": [
+    1681,
+    1687
+   ],
+   "kind": "build",
+   "sure": false,
+   "sentence": "The Swift compiler failed to recognize the `dynamicMemberLookup` attribute in `/Users/travis/build/SwiftyJSON/SwiftyJSON/Source/SwiftyJSON.swift` at line `97`.",
+   "how": "The language model gemini-3.1-flash-lite chose these lines. Texts that look like secrets were taken out before: 9."
+  },
+  {
+   "log": "Swift/SwiftyJSON@SwiftyJSON/failed/431821442.log",
+   "solved": false,
+   "solved_without": false,
+   "lines": [
+    1667,
+    1675
+   ],
+   "kind": "build",
+   "sure": false,
+   "sentence": "The `xcodebuild` command failed because no destination matched the requested `platform:iOS Simulator, OS:12, name:iPhone 6` specifier.",
+   "how": "The language model gemini-3.1-flash-lite chose these lines."
+  },
+  {
+   "log": "TeX/adambard@learnxinyminutes-docs/failed/487309865.log",
+   "solved": true,
+   "solved_without": true,
+   "lines": [
+    469,
+    472
+   ],
+   "kind": "test",
+   "sure": true,
+   "sentence": "The file `./tr-tr/clojure-tr.html.markdown` failed to parse because it did not find expected `,` or `]` while parsing a flow sequence.",
+   "how": "The language model gemini-3.1-flash-lite chose these lines."
+  },
+  {
+   "log": "TeX/adambard@learnxinyminutes-docs/failed/559642811.log",
+   "solved": true,
+   "solved_without": true,
+   "lines": [
+    473,
+    476
+   ],
+   "kind": "test",
+   "sure": true,
+   "sentence": "The file `./th-th/pascal.th.html.markdown` failed YAML parsing because it contains a character that cannot start any token at line 5 column 1.",
+   "how": "The language model gemini-3.1-flash-lite chose these lines."
+  },
+  {
+   "log": "TeX/adambard@learnxinyminutes-docs/failed/559652409.log",
+   "solved": true,
+   "solved_without": true,
+   "lines": [
+    473,
+    476
+   ],
+   "kind": "test",
+   "sure": true,
+   "sentence": "The file `./th-th/pascal.th.html.markdown` failed YAML parsing because it contains a character that cannot start any token at line 5 column 1.",
+   "how": "The language model gemini-3.1-flash-lite chose these lines."
+  },
+  {
+   "log": "VimL/neovim@neovim/failed/567614596.log",
+   "solved": false,
+   "solved_without": false,
+   "lines": [
+    3556,
+    3559
+   ],
+   "kind": "dependency",
+   "sure": false,
+   "sentence": "The build failed because `lua.h` could not be found, causing a fatal compilation error in `/home/travis/build/neovim/neovim/src/nvim/lua/executor.h`.",
+   "how": "The language model gemini-3.1-flash-lite chose these lines."
+  },
+  {
+   "log": "VimL/neovim@neovim/failed/567686448.log",
+   "solved": true,
+   "solved_without": false,
+   "lines": [
+    4879,
+    4902
+   ],
+   "kind": "test",
+   "sure": false,
+   "sentence": "The build failed with an `AddressSanitizer: SEGV` due to a segmentation fault in `nvim` while running functional tests.",
+   "how": "The language model gemini-3.1-flash-lite chose these lines."
+  }
+ ]
+}
