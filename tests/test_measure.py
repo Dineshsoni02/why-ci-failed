@@ -1,10 +1,8 @@
-import json
-
 import pytest
 
 from evaluation.labels import find_places
 from evaluation.measure import interval, lines_needed, solved, whole_label_shown
-from evaluation.split import SAMPLE, SPLIT, make_split
+from evaluation.split import SAMPLE, make_split, read_split
 
 
 @pytest.mark.parametrize(
@@ -52,7 +50,7 @@ def test_label_that_is_not_in_the_log() -> None:
 
 
 def test_no_repository_is_in_both_parts() -> None:
-    split = json.loads(SPLIT.read_text(encoding="utf-8"))
+    split = read_split()
     assert not set(split["tuning"]) & set(split["final"])
     assert len(split["final_sample"]) == SAMPLE
     assert {log.split("/")[1] for log in split["final_sample"]} == set(split["final"])

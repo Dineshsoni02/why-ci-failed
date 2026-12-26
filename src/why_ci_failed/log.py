@@ -12,7 +12,6 @@ ESCAPE = re.compile(
     re.VERBOSE,
 )
 ERASES_LINE = re.compile(r"\x1b\[[012]?K")
-RED = re.compile(r"\x1b\[(?:[\d;]*;)?(?:[39]1|38;5;(?:1|9|160|196)|[41]01|41)(?:;[\d;]*)?m")
 CONTROL = re.compile(r"[\x00-\x08\x0b-\x1f\x7f-\x9f]")
 
 # What GitHub Actions puts before the text: "gh run view --log" adds the job and the step,
@@ -27,19 +26,14 @@ class Line:
     number: int
     """Counted from 1, as in `grep -n`."""
     text: str
-    """The line as a terminal shows it, without colour codes and time stamps."""
-    red: bool = False
+    """The line as a terminal shows it, without colours and without GitHub's time stamp."""
 
 
 def read_log(data: bytes) -> list[Line]:
-    text = decode(data)
-    raw_lines = text.split("\n")
+    raw_lines = decode(data).split("\n")
     if raw_lines[-1] == "":
         raw_lines.pop()
-    return [
-        Line(number, visible_text(raw), bool(RED.search(raw)))
-        for number, raw in enumerate(raw_lines, start=1)
-    ]
+    return [Line(number, visible_text(raw)) for number, raw in enumerate(raw_lines, start=1)]
 
 
 def decode(data: bytes) -> str:

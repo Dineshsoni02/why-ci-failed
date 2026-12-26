@@ -1,5 +1,4 @@
 {
- "seed": 2026,
  "tuning": [
   "Atom@atom",
   "BVLC@caffe",

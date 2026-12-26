@@ -23,9 +23,11 @@ ENOUGH = 5
 
 
 def solved(labels: Sequence[set[int]], shown: Collection[int]) -> bool:
+    return len(shown) <= LIMIT and enough_shown(labels, shown)
+
+
+def enough_shown(labels: Sequence[set[int]], shown: Collection[int]) -> bool:
     """A label that is in the log more than once counts at every place, as it's the same text."""
-    if len(shown) > LIMIT:
-        return False
     return any(len(label.intersection(shown)) >= lines_needed(label) for label in labels)
 
 

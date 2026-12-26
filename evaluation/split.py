@@ -20,7 +20,13 @@ SAMPLE = 100
 """How many logs of the final part the language model is asked about."""
 
 
-def make_split(logs: list[str]) -> dict[str, object]:
+def read_split() -> dict[str, list[str]]:
+    """The repositories of the parts "tuning" and "final", and the logs of the "final_sample"."""
+    split: dict[str, list[str]] = json.loads(SPLIT.read_text(encoding="utf-8"))
+    return split
+
+
+def make_split(logs: list[str]) -> dict[str, list[str]]:
     by_repository = defaultdict(list)
     for log in sorted(logs):
         by_repository[log.split("/")[1]].append(log)
@@ -36,7 +42,6 @@ def make_split(logs: list[str]) -> dict[str, object]:
     draw.shuffle(shuffled)
     in_turns = [log for row in zip_longest(*shuffled) for log in row if log is not None]
     return {
-        "seed": SEED,
         "tuning": tuning,
         "final": final,
         "final_sample": sorted(in_turns[:SAMPLE]),

@@ -14,13 +14,8 @@ def test_last_line_without_a_line_break_counts() -> None:
     assert texts(b"one\ntwo") == ["one", "two"]
 
 
-def test_colours_are_removed_but_red_is_remembered() -> None:
-    lines = read_log(b"\x1b[31;1mfailed\x1b[0m\n\x1b[32mpassed\x1b[0m\n\x1b[38;5;196mbad\x1b[0m\n")
-    assert [(line.text, line.red) for line in lines] == [
-        ("failed", True),
-        ("passed", False),
-        ("bad", True),
-    ]
+def test_colours_are_removed() -> None:
+    assert texts(b"\x1b[31;1mfailed\x1b[0m\n\x1b[38;5;196mbad\x1b[0m\n") == ["failed", "bad"]
 
 
 def test_progress_bar_shows_its_last_state() -> None:
