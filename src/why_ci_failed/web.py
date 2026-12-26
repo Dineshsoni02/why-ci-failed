@@ -17,7 +17,7 @@ HERE = Path(__file__).parent
 LARGEST_FILE = 20_000_000
 EXAMPLES = {
     "pandoc": "A compiler warning that counts as an error",
-    "finagle": "A test that fails now and then",
+    "finagle": "A failed test between other messages that look like errors",
     "caffe": "A library that is too old",
 }
 

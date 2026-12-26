@@ -232,6 +232,7 @@ dd {
   font-weight: 400;
   text-align: right;
   vertical-align: top;
+  white-space: nowrap;
   user-select: none;
 }
 
