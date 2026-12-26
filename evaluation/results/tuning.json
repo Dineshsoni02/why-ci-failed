@@ -48,6 +48,14 @@
     "interval_to": 0.965,
     "whole_label_shown": 0.701,
     "median_lines_shown": 30.0
+   },
+   "The same, but at most 15 lines": {
+    "logs": 398,
+    "solved": 0.857,
+    "interval_from": 0.774,
+    "interval_to": 0.927,
+    "whole_label_shown": 0.5,
+    "median_lines_shown": 15.0
    }
   },
   "confidence of the last method": {

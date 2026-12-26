@@ -3,7 +3,7 @@
 import re
 from collections.abc import Callable, Sequence
 
-from why_ci_failed.locate import LIMIT, Clues, around, find_place
+from why_ci_failed.locate import LIMIT, Clues, around, best_starts, find_place
 from why_ci_failed.log import Line
 
 ERROR_WORD = re.compile(r"(?i)\b(?:error|errors|fail|fails|failed|failure|fatal|exception)\b")
@@ -46,6 +46,11 @@ def rules_then_classifier(_: list[Line], clues: Clues) -> Sequence[int]:
     return range(place.first, place.last + 1)
 
 
+def half_a_screen(_: list[Line], clues: Clues) -> Sequence[int]:
+    """The same, for a fair comparison with a model that shows less."""
+    return numbers(clues.step[around(best_starts(clues)[0], len(clues.step), LIMIT // 2)])
+
+
 def numbers(lines: list[Line]) -> list[int]:
     return [line.number for line in lines]
 
@@ -57,4 +62,5 @@ METHODS: dict[str, Method] = {
     "Keyword rules in the failed step": keyword_rules,
     "Line classifier in the failed step": classifier_only,
     "Keyword rules, then line classifier": rules_then_classifier,
+    "The same, but at most 15 lines": half_a_screen,
 }

@@ -54,10 +54,10 @@ def find_place(clues: Clues) -> Place:
     return Place(shown[0].number, shown[-1].number, clues.step[start].number, sure)
 
 
-def around(start: int, length: int) -> slice:
+def around(start: int, length: int, limit: int = LIMIT) -> slice:
     """A screen full of a step, as positions: mostly what follows the start."""
-    last = min(start - BEFORE + LIMIT, length)
-    return slice(max(0, last - LIMIT), last)
+    last = min(start - BEFORE + limit, length)
+    return slice(max(0, last - limit), last)
 
 
 def best_starts(clues: Clues) -> list[int]:
