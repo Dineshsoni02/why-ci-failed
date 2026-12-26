@@ -1,0 +1,279 @@
+{
+ "date": "2026-12-26",
+ "jobs": 68,
+ "same_step": 67,
+ "results": [
+  {
+   "job": "https://github.com/angular/angular/actions/runs/51979061137/job/160713207019",
+   "same_step": true
+  },
+  {
+   "job": "https://github.com/angular/angular/actions/runs/51805370527/job/160157838496",
+   "same_step": true
+  },
+  {
+   "job": "https://github.com/apache/kafka/actions/runs/51981864642/job/160719945071",
+   "same_step": true
+  },
+  {
+   "job": "https://github.com/apache/kafka/actions/runs/51957021641/job/160641543532",
+   "same_step": true
+  },
+  {
+   "job": "https://github.com/cypress-io/cypress/actions/runs/50654361916/job/156302783091",
+   "same_step": true
+  },
+  {
+   "job": "https://github.com/denoland/deno/actions/runs/51932046013/job/160563045714",
+   "same_step": true
+  },
+  {
+   "job": "https://github.com/denoland/deno/actions/runs/51355726509/job/158675764532",
+   "same_step": true
+  },
+  {
+   "job": "https://github.com/django/django/actions/runs/51972840483/job/160691445460",
+   "same_step": true
+  },
+  {
+   "job": "https://github.com/django/django/actions/runs/51958653542/job/160646634513",
+   "same_step": true
+  },
+  {
+   "job": "https://github.com/dotnet/runtime/actions/runs/51964629526/job/160665447042",
+   "same_step": true
+  },
+  {
+   "job": "https://github.com/elastic/elasticsearch/actions/runs/51880727011/job/160399208511",
+   "same_step": true
+  },
+  {
+   "job": "https://github.com/elastic/elasticsearch/actions/runs/50890259559/job/157089384022",
+   "same_step": true
+  },
+  {
+   "job": "https://github.com/react/react/actions/runs/51906749370/job/160482487028",
+   "same_step": true
+  },
+  {
+   "job": "https://github.com/react/react/actions/runs/51868050390/job/160358280784",
+   "same_step": true
+  },
+  {
+   "job": "https://github.com/fastapi/fastapi/actions/runs/51973151669/job/160692442447",
+   "same_step": false
+  },
+  {
+   "job": "https://github.com/fastapi/fastapi/actions/runs/51805214234/job/160157351199",
+   "same_step": true
+  },
+  {
+   "job": "https://github.com/flutter/flutter/actions/runs/51971462375/job/160687404745",
+   "same_step": true
+  },
+  {
+   "job": "https://github.com/flutter/flutter/actions/runs/51956133089/job/160638783243",
+   "same_step": true
+  },
+  {
+   "job": "https://github.com/golang/vscode-go/actions/runs/51427253406/job/158910702417",
+   "same_step": true
+  },
+  {
+   "job": "https://github.com/golang/vscode-go/actions/runs/49586528320/job/152691915561",
+   "same_step": true
+  },
+  {
+   "job": "https://github.com/grafana/grafana/actions/runs/51870097627/job/160364969258",
+   "same_step": true
+  },
+  {
+   "job": "https://github.com/grafana/grafana/actions/runs/51672329386/job/159733076267",
+   "same_step": true
+  },
+  {
+   "job": "https://github.com/hashicorp/terraform/actions/runs/46884279559/job/143471180712",
+   "same_step": true
+  },
+  {
+   "job": "https://github.com/home-assistant/core/actions/runs/51982875615/job/160723395781",
+   "same_step": true
+  },
+  {
+   "job": "https://github.com/home-assistant/core/actions/runs/51973066726/job/160692178678",
+   "same_step": true
+  },
+  {
+   "job": "https://github.com/huggingface/transformers/actions/runs/51902301846/job/160468349936",
+   "same_step": true
+  },
+  {
+   "job": "https://github.com/huggingface/transformers/actions/runs/51902301861/job/160469381613",
+   "same_step": true
+  },
+  {
+   "job": "https://github.com/kubernetes/minikube/actions/runs/51958180734/job/160645161870",
+   "same_step": true
+  },
+  {
+   "job": "https://github.com/kubernetes/minikube/actions/runs/51945017519/job/160603912001",
+   "same_step": true
+  },
+  {
+   "job": "https://github.com/laravel/framework/actions/runs/51967866241/job/160675723852",
+   "same_step": true
+  },
+  {
+   "job": "https://github.com/laravel/framework/actions/runs/51496399616/job/159144261352",
+   "same_step": true
+  },
+  {
+   "job": "https://github.com/microsoft/vscode/actions/runs/51924528538/job/160539525201",
+   "same_step": true
+  },
+  {
+   "job": "https://github.com/microsoft/vscode/actions/runs/51802593817/job/160149018444",
+   "same_step": true
+  },
+  {
+   "job": "https://github.com/mui/material-ui/actions/runs/51983765900/job/160726013986",
+   "same_step": true
+  },
+  {
+   "job": "https://github.com/mui/material-ui/actions/runs/51898823367/job/160457225713",
+   "same_step": true
+  },
+  {
+   "job": "https://github.com/nodejs/node/actions/runs/51977760208/job/160706999402",
+   "same_step": true
+  },
+  {
+   "job": "https://github.com/nodejs/node/actions/runs/51974366139/job/160696258783",
+   "same_step": true
+  },
+  {
+   "job": "https://github.com/pandas-dev/pandas/actions/runs/51940044537/job/160588303275",
+   "same_step": true
+  },
+  {
+   "job": "https://github.com/pandas-dev/pandas/actions/runs/51926809556/job/160546564539",
+   "same_step": true
+  },
+  {
+   "job": "https://github.com/pnpm/pnpm/actions/runs/51983583674/job/160725431199",
+   "same_step": true
+  },
+  {
+   "job": "https://github.com/pnpm/pnpm/actions/runs/51981295526/job/160718176176",
+   "same_step": true
+  },
+  {
+   "job": "https://github.com/prometheus/prometheus/actions/runs/51981136511/job/160717620061",
+   "same_step": true
+  },
+  {
+   "job": "https://github.com/prometheus/prometheus/actions/runs/51973573647/job/160693760003",
+   "same_step": true
+  },
+  {
+   "job": "https://github.com/psf/black/actions/runs/51975423557/job/160699590715",
+   "same_step": true
+  },
+  {
+   "job": "https://github.com/psf/black/actions/runs/51975377781/job/160699444672",
+   "same_step": true
+  },
+  {
+   "job": "https://github.com/python/cpython/actions/runs/51983247968/job/160724365537",
+   "same_step": true
+  },
+  {
+   "job": "https://github.com/python/cpython/actions/runs/51974893661/job/160717094028",
+   "same_step": true
+  },
+  {
+   "job": "https://github.com/pytorch/vision/actions/runs/51941925356/job/160594188416",
+   "same_step": true
+  },
+  {
+   "job": "https://github.com/pytorch/vision/actions/runs/51941925405/job/160594188523",
+   "same_step": true
+  },
+  {
+   "job": "https://github.com/rails/rails/actions/runs/51976692710/job/160703579712",
+   "same_step": true
+  },
+  {
+   "job": "https://github.com/rust-lang/cargo/actions/runs/51962506163/job/160658753844",
+   "same_step": true
+  },
+  {
+   "job": "https://github.com/scikit-learn/scikit-learn/actions/runs/51968311432/job/160677162620",
+   "same_step": true
+  },
+  {
+   "job": "https://github.com/scikit-learn/scikit-learn/actions/runs/51909799299/job/160492330493",
+   "same_step": true
+  },
+  {
+   "job": "https://github.com/scipy/scipy/actions/runs/51980077119/job/160714343718",
+   "same_step": true
+  },
+  {
+   "job": "https://github.com/scipy/scipy/actions/runs/51980077151/job/160714367454",
+   "same_step": true
+  },
+  {
+   "job": "https://github.com/spring-projects/spring-boot/actions/runs/51767887860/job/160038062308",
+   "same_step": true
+  },
+  {
+   "job": "https://github.com/spring-projects/spring-boot/actions/runs/51755376120/job/159997803797",
+   "same_step": true
+  },
+  {
+   "job": "https://github.com/storybookjs/storybook/actions/runs/51974418064/job/160696923379",
+   "same_step": true
+  },
+  {
+   "job": "https://github.com/storybookjs/storybook/actions/runs/51882134236/job/160403861370",
+   "same_step": true
+  },
+  {
+   "job": "https://github.com/sveltejs/svelte/actions/runs/51925785453/job/160543328878",
+   "same_step": true
+  },
+  {
+   "job": "https://github.com/sveltejs/svelte/actions/runs/51779588725/job/160075675919",
+   "same_step": true
+  },
+  {
+   "job": "https://github.com/symfony/symfony/actions/runs/51982627890/job/160722401224",
+   "same_step": true
+  },
+  {
+   "job": "https://github.com/symfony/symfony/actions/runs/51982477789/job/160721913479",
+   "same_step": true
+  },
+  {
+   "job": "https://github.com/tokio-rs/tokio/actions/runs/51975903432/job/160702222288",
+   "same_step": true
+  },
+  {
+   "job": "https://github.com/vercel/next.js/actions/runs/51939510523/job/160588345739",
+   "same_step": true
+  },
+  {
+   "job": "https://github.com/vercel/next.js/actions/runs/51912614760/job/160501161650",
+   "same_step": true
+  },
+  {
+   "job": "https://github.com/vitejs/vite/actions/runs/51914424818/job/160506892446",
+   "same_step": true
+  },
+  {
+   "job": "https://github.com/vitejs/vite/actions/runs/51914424876/job/160506893389",
+   "same_step": true
+  }
+ ]
+}
