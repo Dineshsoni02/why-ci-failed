@@ -36,7 +36,7 @@ def main() -> None:
     settings = None if arguments.no_model else settings_from_environment()
     model = Model(settings) if settings else None
     if arguments.web:
-        uvicorn.run(create_app(model), host="127.0.0.1", port=arguments.port, log_level="warning")
+        uvicorn.run(create_app(model), host="127.0.0.1", port=arguments.port, access_log=False)
         return
     try:
         report = read(arguments.log, model)

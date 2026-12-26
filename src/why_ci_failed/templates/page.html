@@ -37,7 +37,10 @@
         <button data-wait="Getting the log…">Explain this run</button>
       </form>
     </div>
-    <p id="waiting" class="waiting" role="status"></p>
+    {% if model %}
+    <p class="waiting" role="status"
+      data-text="This can take up to two minutes if the model service is busy."></p>
+    {% endif %}
 
     {% if not report %}
     <h2>Or try one of these logs</h2>
@@ -54,7 +57,7 @@
     <p>The language model {{ model }} gets to see at most 150 lines of the step that failed. Texts
       that look like secrets are taken out before.</p>
     {% else %}
-    <p>No language model is set up, so nothing leaves this computer.</p>
+    <p>No language model is set up, so logs stay on this computer.</p>
     {% endif %}
   </footer>
 </body>

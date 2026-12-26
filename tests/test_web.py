@@ -30,7 +30,7 @@ def test_start_page_offers_files_runs_and_examples(page: TestClient) -> None:
     assert 'type="file"' in response.text
     assert 'name="address"' in response.text
     assert all(f'href="/examples/{name}"' in response.text for name in EXAMPLES)
-    assert "nothing leaves this computer" in response.text
+    assert "logs stay on this computer" in response.text
 
 
 @pytest.mark.parametrize("name", EXAMPLES)

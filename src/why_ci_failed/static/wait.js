@@ -1,3 +1,5 @@
+const waiting = document.querySelector(".waiting");
+
 // Says that something happens, because a log can take a while.
 for (const form of document.forms) {
   form.addEventListener("submit", () => {
@@ -5,8 +7,7 @@ for (const form of document.forms) {
     button.dataset.name = button.textContent;
     button.textContent = button.dataset.wait;
     button.disabled = true;
-    document.getElementById("waiting").textContent =
-      "This can take up to two minutes when a model service is busy.";
+    if (waiting) waiting.textContent = waiting.dataset.text;
   });
 }
 
@@ -16,5 +17,5 @@ window.addEventListener("pageshow", () => {
     button.textContent = button.dataset.name;
     button.disabled = false;
   }
-  document.getElementById("waiting").textContent = "";
+  if (waiting) waiting.textContent = "";
 });
