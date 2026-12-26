@@ -78,7 +78,7 @@ def test_valid_answer(question: Question) -> None:
         answer(first_line="13"),
         answer(first_line=13.5),
         answer(kind="semicolon"),
-        answer(sentence=""),
+        answer(sentence=None),
         answer(sure=None),
         answer(advice="Add a semicolon."),
     ],
@@ -86,6 +86,11 @@ def test_valid_answer(question: Question) -> None:
 def test_answer_in_another_form_is_invalid(question: Question, text: str) -> None:
     with pytest.raises(InvalidAnswerError, match="agreed form"):
         read_answer(text, question)
+
+
+def test_answer_without_a_sentence_is_invalid(question: Question) -> None:
+    with pytest.raises(InvalidAnswerError, match="didn't describe the failure"):
+        read_answer(answer(sentence=" "), question)
 
 
 @pytest.mark.parametrize(

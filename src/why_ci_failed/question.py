@@ -8,7 +8,7 @@ import re
 from collections.abc import Mapping, Set
 from dataclasses import dataclass
 
-from pydantic import BaseModel, ConfigDict, Field, ValidationError
+from pydantic import BaseModel, ConfigDict, ValidationError
 
 from why_ci_failed.kinds import Kind
 from why_ci_failed.locate import Clues, candidates
@@ -50,7 +50,7 @@ class Answer(BaseModel):
 
     first_line: int
     last_line: int
-    sentence: str = Field(min_length=1)
+    sentence: str
     kind: Kind
     sure: bool
 
@@ -59,7 +59,7 @@ SCHEMA: Mapping[str, object] = Answer.model_json_schema()
 
 
 class InvalidAnswerError(Exception):
-    """The message is for the user."""
+    """The message is for the user, as a part of a sentence."""
 
 
 @dataclass(frozen=True)
@@ -94,12 +94,14 @@ def read_answer(text: str, question: Question) -> Answer:
     try:
         answer = Answer.model_validate_json(text)
     except ValidationError:
-        raise InvalidAnswerError("The answer of the model wasn't in the agreed form") from None
+        raise InvalidAnswerError("the answer of the model wasn't in the agreed form") from None
+    if not answer.sentence.strip():
+        raise InvalidAnswerError("the model didn't describe the failure")
     for number in (answer.first_line, answer.last_line):
         if number not in question.shown:
-            raise InvalidAnswerError(f"The model chose line {number}, which it had never seen")
+            raise InvalidAnswerError(f"the model chose line {number}, which it had never seen")
     if answer.last_line < answer.first_line:
-        raise InvalidAnswerError("The model chose a range that ends before it starts")
+        raise InvalidAnswerError("the model chose a range that ends before it starts")
     unseen = [number for number in question.left_out if number > answer.first_line]
     last = min(answer.last_line, min(unseen, default=answer.last_line + 1) - 1)
     return answer.model_copy(update={"last_line": last})

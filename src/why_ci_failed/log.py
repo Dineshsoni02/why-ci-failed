@@ -21,6 +21,9 @@ GITHUB_PREFIX = re.compile(
 )
 
 
+GITHUB_MARK = re.compile(r"^##\[\w+\]")
+
+
 @dataclass(frozen=True)
 class Line:
     number: int
@@ -28,12 +31,29 @@ class Line:
     text: str
     """The line as a terminal shows it, without colours and without GitHub's time stamp."""
 
+    @property
+    def message(self) -> str:
+        """The text without a mark such as ##[error], which GitHub puts before some lines."""
+        return GITHUB_MARK.sub("", self.text)
+
+
+class NotALogError(Exception):
+    """The message is for the user."""
+
 
 def read_log(data: bytes) -> list[Line]:
-    raw_lines = decode(data).split("\n")
+    if data.startswith(b"PK\x03\x04"):
+        raise NotALogError("This is a ZIP archive. Please unpack it and choose one log from it.")
+    text = decode(data)
+    if "\0" in text:
+        raise NotALogError("This isn't a text file.")
+    raw_lines = text.split("\n")
     if raw_lines[-1] == "":
         raw_lines.pop()
-    return [Line(number, visible_text(raw)) for number, raw in enumerate(raw_lines, start=1)]
+    lines = [Line(number, visible_text(raw)) for number, raw in enumerate(raw_lines, start=1)]
+    if not any(line.text for line in lines):
+        raise NotALogError("This log is empty.")
+    return lines
 
 
 def decode(data: bytes) -> str:
@@ -70,3 +90,8 @@ def apply_backspaces(text: str) -> str:
         elif shown:
             shown.pop()
     return "".join(shown)
+
+
+def shorten(text: str, length: int) -> str:
+    left_out = len(text) - length
+    return f"{text[:length]} … ({left_out:,} more characters)" if left_out > 0 else text

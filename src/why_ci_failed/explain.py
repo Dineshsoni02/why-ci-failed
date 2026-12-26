@@ -7,20 +7,25 @@ from typing import Protocol
 
 from why_ci_failed.kinds import Kind, guess_kind
 from why_ci_failed.locate import LIMIT, Clues, Place, best_starts, find_place, look_for_clues
-from why_ci_failed.log import Line
+from why_ci_failed.log import Line, shorten
 from why_ci_failed.model import ModelError
 from why_ci_failed.question import (
     INSTRUCTIONS,
     SCHEMA,
+    Answer,
     InvalidAnswerError,
+    Question,
     ask_about,
     invented_names,
     read_answer,
 )
 
+LONGEST_SENTENCE = 300
 CONTEXT = 3
 """So many lines are shown before and after the ones that a model has chosen."""
-OTHER_PLACES = 3
+OTHER_PLACES = 2
+WORTH_A_LOOK = 1.9
+"""On the tuning part, no second or third guess with a lower score was the right one."""
 
 COUNT_OR_HEADING = re.compile(
     r"(?i)\W*(?:(?:there (?:was|were) )?\d* ?(?:failures?|errors?|failing|failed tests?))?\W*"
@@ -44,75 +49,74 @@ class Explanation:
     """What is shown: the lines that explain the failure, and some context."""
     first: int
     last: int
-    """The lines that explain the failure, by number. The others are context."""
+    """The lines that explain the failure, by number. The others are context. The rules only find
+    where the explanation starts, so for them it's one line."""
     sentence: str
     kind: Kind
     sure: bool
     elsewhere: list[Line]
     """Where to look next if this isn't it."""
-    model: str | None
-    """The name of the language model that chose the lines. None if the rules did."""
-    note: str
-    """Why no model was asked, or what was wrong with its answer."""
-    removed_secrets: int
-    """So many texts were taken out before the model got to see the lines."""
+    by_model: bool
+    how: str
+    """How the lines were found, for the user."""
 
 
 def explain(log: list[Line], model: Answers | None) -> Explanation:
     clues = look_for_clues(log)
-    guess = find_place(clues)
+    place = find_place(clues)
     if model is None:
-        return from_rules(clues, guess, "No language model is set up.")
-
+        return from_rules(clues, place, "none is set up")
     question = ask_about(clues)
     try:
-        answer = read_answer(model.answer(INSTRUCTIONS, question.text, SCHEMA), question)
+        text = model.answer(INSTRUCTIONS, question.text, SCHEMA)
+        return from_model(clues, place, question, read_answer(text, question), model.name)
     except (ModelError, InvalidAnswerError) as error:
-        return from_rules(clues, guess, f"{error}.", question.removed_secrets)
+        return from_rules(clues, place, str(error))
 
-    top = clues.step[0].number
-    first_shown = max(top, answer.first_line - CONTEXT)
-    lines = clues.step[first_shown - top :][:LIMIT]
-    lines = [line for line in lines if line.number <= answer.last_line + CONTEXT]
+
+def from_rules(clues: Clues, place: Place, why_no_model: str) -> Explanation:
+    lines = between(clues.step, place.first, place.last)
+    reason = [line.message for line in between(lines, place.start, place.last)]
+    says = "The log says" if clues.report is not None else "This line looks most like the reason"
+    return Explanation(
+        command=clues.command,
+        lines=lines,
+        first=place.start,
+        last=place.start,
+        sentence=shorten(f"{says}: {headline(reason)}", LONGEST_SENTENCE),
+        kind=guess_kind(clues.command, reason),
+        sure=place.sure,
+        elsewhere=other_places(clues, lines),
+        by_model=False,
+        how=f"These lines were found without a language model, because {why_no_model}.",
+    )
+
+
+def from_model(
+    clues: Clues, place: Place, question: Question, answer: Answer, name: str
+) -> Explanation:
+    lines = between(clues.step, answer.first_line - CONTEXT, answer.last_line + CONTEXT)[:LIMIT]
     last = min(answer.last_line, lines[-1].number)
-    invented = invented_names(answer.sentence, question)
+    how = f"The language model {name} chose these lines."
+    if question.removed_secrets:
+        how += f" Texts that look like secrets were taken out before: {question.removed_secrets}."
+    sentence = answer.sentence
+    if invented := invented_names(sentence, question):
+        how += f" Its sentence was left out, because the log has no “{invented[0]}”."
+        chosen = between(lines, answer.first_line, last)
+        sentence = f"The log says: {headline([line.message for line in chosen])}"
     return Explanation(
         command=clues.command,
         lines=lines,
         first=answer.first_line,
         last=last,
-        sentence=headline(between(lines, answer.first_line, last)) if invented else answer.sentence,
+        sentence=shorten(sentence, LONGEST_SENTENCE),
         kind=answer.kind,
         # Two methods that work in different ways rarely make the same mistake.
-        sure=answer.sure and answer.first_line <= guess.last and guess.first <= last,
+        sure=answer.sure and answer.first_line <= place.last and place.first <= last,
         elsewhere=other_places(clues, lines),
-        model=model.name,
-        note=f"The sentence of the model was left out, because the log has no “{invented[0]}”."
-        if invented
-        else "",
-        removed_secrets=question.removed_secrets,
-    )
-
-
-def from_rules(clues: Clues, place: Place, note: str, removed_secrets: int = 0) -> Explanation:
-    lines = between(clues.step, place.first, place.last)
-    reason = between(lines, place.start, place.last)
-    return Explanation(
-        command=clues.command,
-        lines=lines,
-        first=place.start,
-        last=place.last,
-        sentence=headline(reason),
-        kind=guess_kind(
-            clues.command,
-            (line.text for line in reason),
-            is_test_report=clues.report is not None,
-        ),
-        sure=place.sure,
-        elsewhere=other_places(clues, lines),
-        model=None,
-        note=note,
-        removed_secrets=removed_secrets,
+        by_model=True,
+        how=how,
     )
 
 
@@ -120,13 +124,21 @@ def between(lines: Iterable[Line], first: int, last: int) -> list[Line]:
     return [line for line in lines if first <= line.number <= last]
 
 
-def headline(lines: Iterable[Line]) -> str:
-    """The first line that says more than "Failures:", as a stand-in for a sentence."""
-    text = next((line.text for line in lines if not COUNT_OR_HEADING.fullmatch(line.text)), "")
-    return f"The log says: {text.strip(' =_*#-●✖✗×')}"
+def headline(reason: Iterable[str]) -> str:
+    """The first line that says more than "Failures:"."""
+    texts = [text.strip() for text in reason if not COUNT_OR_HEADING.fullmatch(text)]
+    # "cart.hs:94:10: Warning:" needs the next line to make sense.
+    end = 2 if texts and texts[0].endswith(":") else 1
+    return " ".join(texts[:end]).strip(" =_#-●✖✗×")
 
 
 def other_places(clues: Clues, shown: Iterable[Line]) -> list[Line]:
-    numbers = {line.number for line in shown}
-    starts = (clues.step[i] for i in best_starts(clues))
-    return [line for line in starts if line.text and line.number not in numbers][:OTHER_PLACES]
+    """The best guess of the rules, if the model chose something else, and other good guesses."""
+    known = {line.text for line in shown}
+    best, *others = best_starts(clues)
+    places = []
+    for i in [best, *(i for i in others if clues.scores[i] >= WORTH_A_LOOK)]:
+        if clues.step[i].text not in known:
+            places.append(clues.step[i])
+            known.add(clues.step[i].text)
+    return places[:OTHER_PLACES]

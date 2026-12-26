@@ -8,8 +8,8 @@ from why_ci_failed.model import Model
 
 TESTS = """\
 $ npm test
+> shop@1.2.0 test
 > mocha
-export NPM_TOKEN=abcdef123
   ✓ loads the shop
   1 failing
   1) Cart adds up prices:
@@ -38,12 +38,14 @@ def test_without_a_model() -> None:
     result = explain(lines(TESTS), None)
     assert result.command == "npm test"
     assert result.lines == lines(TESTS)[:10]
-    assert (result.first, result.last) == (5, 10)
-    assert result.sentence == "The log says: 1) Cart adds up prices:"
+    assert (result.first, result.last) == (5, 5)
+    assert result.sentence == (
+        "The log says: 1) Cart adds up prices: AssertionError: expected 12 to equal 10"
+    )
     assert result.kind == "test"
     assert result.sure
-    assert result.model is None
-    assert result.note == "No language model is set up."
+    assert not result.by_model
+    assert result.how.endswith("without a language model, because none is set up.")
 
 
 def test_model_chooses_and_the_lines_come_from_the_log(service: StandIn) -> None:
@@ -53,39 +55,39 @@ def test_model_chooses_and_the_lines_come_from_the_log(service: StandIn) -> None
     assert result.lines == lines(TESTS)[2:10]
     assert result.sentence == "`Cart adds up prices` got 12 instead of 10."
     assert result.sure
-    assert result.model == "stand-in-model"
-    assert result.note == ""
+    assert result.by_model
+    assert result.how == "The language model stand-in-model chose these lines."
 
 
 def test_model_never_sees_a_secret_but_the_user_sees_the_real_line(service: StandIn) -> None:
     service.replies = [reply(6, 8)]
-    result = explain(lines(TESTS), model(service))
+    result = explain(lines(TESTS.replace("> mocha", "NPM_TOKEN=abcdef123")), model(service))
     assert "abcdef123" not in json.dumps(service.requests)
-    assert result.removed_secrets == 1
-    assert Line(3, "export NPM_TOKEN=abcdef123") in result.lines
+    assert result.how.endswith("Texts that look like secrets were taken out before: 1.")
+    assert Line(3, "NPM_TOKEN=abcdef123") in result.lines
 
 
 def test_rules_answer_when_the_model_makes_up_a_line(service: StandIn) -> None:
     service.replies = [reply(6, 99)]
     result = explain(lines(TESTS), model(service))
-    assert (result.first, result.last) == (5, 10)
-    assert result.model is None
-    assert result.note == "The model chose line 99, which it had never seen."
+    assert (result.first, result.last) == (5, 5)
+    assert not result.by_model
+    assert result.how.endswith("because the model chose line 99, which it had never seen.")
 
 
 def test_rules_answer_when_the_service_is_down(service: StandIn) -> None:
     service.replies = [Reply(status=503)]
     result = explain(lines(TESTS), model(service))
-    assert (result.first, result.last) == (5, 10)
-    assert result.model is None
-    assert result.note == "The model service answered with HTTP 503."
+    assert (result.first, result.last) == (5, 5)
+    assert not result.by_model
+    assert result.how.endswith("because the model service answered with HTTP 503.")
 
 
 def test_sentence_with_a_made_up_name_is_replaced(service: StandIn) -> None:
     service.replies = [reply(6, 8, "`Basket` is broken.")]
     result = explain(lines(TESTS), model(service))
-    assert result.sentence == "The log says: 1) Cart adds up prices:"
-    assert "“Basket”" in result.note
+    assert result.sentence.startswith("The log says: 1) Cart adds up prices:")
+    assert result.how.endswith("Its sentence was left out, because the log has no “Basket”.")
     assert (result.first, result.last) == (6, 8)
 
 
@@ -120,3 +122,9 @@ def test_never_shows_more_than_a_screen(service: StandIn) -> None:
     result = explain(lines(LONG), model(service))
     assert [line.number for line in result.lines] == list(range(562, 562 + LIMIT))
     assert result.last == 562 + LIMIT - 1
+
+
+def test_endless_line_does_not_end_up_in_the_sentence() -> None:
+    result = explain(lines("$ make\nerror: " + "x" * 5000 + "\nThe build exited with 1."), None)
+    assert len(result.sentence) < 400
+    assert result.sentence.endswith("more characters)")

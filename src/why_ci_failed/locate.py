@@ -1,8 +1,8 @@
 """Finds the lines that explain a failure without a language model.
 
-First the step that failed, then the start of the explanation in it: the report of a well-known test
-runner, or else the line that the classifier likes best. The same clues decide what a language model
-gets to see.
+First the step that failed, then the start of the explanation in it: a report in the format of a
+well-known tool, or else the line that the classifier likes best. The same clues decide what a
+language model gets to see.
 """
 
 from collections.abc import Sequence
@@ -10,7 +10,7 @@ from dataclasses import dataclass
 
 from why_ci_failed import classifier
 from why_ci_failed.log import Line
-from why_ci_failed.runners import first_failed_test
+from why_ci_failed.reports import first_report
 from why_ci_failed.step import failed_step
 
 LIMIT = 30
@@ -28,7 +28,7 @@ class Clues:
     scores: Sequence[float]
     """How much each line of the step looks like the start of the explanation."""
     report: int | None
-    """The position of the first report of a failed test in the step."""
+    """The position of the first report in the step."""
 
 
 @dataclass(frozen=True)
@@ -43,7 +43,7 @@ class Place:
 def look_for_clues(lines: list[Line]) -> Clues:
     step = failed_step(lines)
     texts = [line.text for line in step.lines]
-    return Clues(step.command, step.lines, classifier.scores(texts), first_failed_test(texts))
+    return Clues(step.command, step.lines, classifier.scores(texts), first_report(texts))
 
 
 def find_place(clues: Clues) -> Place:

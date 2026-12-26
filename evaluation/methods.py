@@ -29,7 +29,7 @@ def end_of_failed_step(_: list[Line], clues: Clues) -> Sequence[int]:
 
 
 def keyword_rules(_: list[Line], clues: Clues) -> Sequence[int]:
-    """The first report of a known test runner in the failed step, or else the end of the step."""
+    """The first report of a well-known tool in the failed step, or else the end of the step."""
     if clues.report is None:
         return numbers(clues.step[-LIMIT:])
     return numbers(clues.step[around(clues.report, len(clues.step))])

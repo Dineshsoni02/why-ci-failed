@@ -20,7 +20,7 @@ from evaluation.labels import LabelledLog, read_labelled_logs
 from evaluation.split import read_split
 from why_ci_failed.classifier import WEIGHTS, features
 from why_ci_failed.locate import Clues
-from why_ci_failed.runners import first_failed_test
+from why_ci_failed.reports import first_report
 from why_ci_failed.step import failed_step
 
 FIRST_LINES = 2
@@ -101,7 +101,7 @@ def cross_validated_clues(logs: Sequence[LabelledLog]) -> dict[str, Clues]:
         for i in held_out:
             step = failed_step(logs[i].lines)
             scores = [sum(weights.get(name, 0.0) for name in found) for found in all_features[i]]
-            report = first_failed_test([line.text for line in step.lines])
+            report = first_report([line.text for line in step.lines])
             result[logs[i].name] = Clues(step.command, step.lines, scores, report)
     return result
 

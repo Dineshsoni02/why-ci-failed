@@ -1,11 +1,11 @@
-"""Recognizes how well-known test runners start the report of a failed test.
+"""Recognizes the first line of a report about a failure, in the formats of well-known tools.
 
-Where a runner prints a failure twice, the pattern is for the place with the details, not for the
-summary. tests/test_runners.py has an example line for each of them.
+Where a test runner prints a failure twice, the pattern is for the place with the details, not for
+the summary. tests/test_reports.py has an example line for each of them.
 """
 
 import re
-from collections.abc import Sequence
+from collections.abc import Iterable, Sequence
 
 FAILED_TEST = {
     "pytest": r"_+ \S.* _+|=+ (?:FAILURES|ERRORS) =+",
@@ -40,9 +40,25 @@ FAILED_TEST = {
     "testthat (R)": r"[─-]+ (?:\d+\. )?(?:Failure|Error)\b.*",
     "Test (Julia)": r".*: Test Failed at .+|.*Error During Test at .+",
 }
-STARTS_REPORT = re.compile("|".join(f"(?:{pattern})" for pattern in FAILED_TEST.values()))
+OTHER_REPORTS = {
+    # Many tools print this for GitHub, which then shows it next to the changed code. Some only say
+    # that a program exited with an error, which explains nothing.
+    "GitHub Actions": r"##\[error\](?!.*\bexit(?:ed)?\b).+",
+    "pre-commit": r"\S.*\.{3,}Failed",
+}
 
 
-def first_failed_test(step: Sequence[str]) -> int | None:
-    """The position of the first line that starts a report, among the lines of a step."""
-    return next((i for i, text in enumerate(step) if STARTS_REPORT.fullmatch(text)), None)
+def any_of(patterns: Iterable[str]) -> re.Pattern[str]:
+    return re.compile("|".join(f"(?:{pattern})" for pattern in patterns))
+
+
+STARTS_TEST_REPORT = any_of(FAILED_TEST.values())
+STARTS_REPORT = any_of([*FAILED_TEST.values(), *OTHER_REPORTS.values()])
+
+
+def first_report(step: Sequence[str]) -> int | None:
+    """The position of the first line that starts a report, among the lines of a step.
+
+    The last line doesn't count. It says that the step has failed, but rarely why.
+    """
+    return next((i for i, text in enumerate(step[:-1]) if STARTS_REPORT.fullmatch(text)), None)

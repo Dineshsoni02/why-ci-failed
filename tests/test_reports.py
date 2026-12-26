@@ -1,6 +1,12 @@
 import pytest
 
-from why_ci_failed.runners import FAILED_TEST, STARTS_REPORT, first_failed_test
+from why_ci_failed.reports import (
+    FAILED_TEST,
+    OTHER_REPORTS,
+    STARTS_REPORT,
+    STARTS_TEST_REPORT,
+    first_report,
+)
 
 EXAMPLES = {
     "pytest": "_________________ TestCart.test_total[eur] _________________",
@@ -34,11 +40,13 @@ EXAMPLES = {
     "Dart, Flutter": "00:02 +4 -1: adds up prices [E]",
     "testthat (R)": "── Failure (test-cart.R:5:3): adds up prices ──────",
     "Test (Julia)": "cart: Test Failed at /home/runner/work/test/runtests.jl:4",
+    "GitHub Actions": "##[error]src/cart.ts(12,5): error TS2322: Type 'string' is not a number.",
+    "pre-commit": "trim trailing whitespace.................................................Failed",
 }
 
 
-def test_every_runner_has_an_example() -> None:
-    assert EXAMPLES.keys() == FAILED_TEST.keys()
+def test_every_format_has_an_example() -> None:
+    assert EXAMPLES.keys() == {*FAILED_TEST, *OTHER_REPORTS}
 
 
 @pytest.mark.parametrize("line", EXAMPLES.values(), ids=EXAMPLES.keys())
@@ -57,12 +65,23 @@ def test_start_of_a_report_is_recognized(line: str) -> None:
         "Tests run: 12, Failures: 0, Errors: 0, Skipped: 0",
         "error: cannot find module 'left-pad'",
         "Failed to fetch http://example.org/packages 404 Not Found",
+        "##[error]The process '/usr/bin/npx' failed with exit code 1",
+        "##[warning]Node.js 20 is deprecated.",
     ],
 )
 def test_other_lines_are_not(line: str) -> None:
     assert not STARTS_REPORT.fullmatch(line)
 
 
+def test_only_test_runners_report_failed_tests() -> None:
+    assert STARTS_TEST_REPORT.fullmatch(EXAMPLES["pytest"])
+    assert not STARTS_TEST_REPORT.fullmatch(EXAMPLES["pre-commit"])
+
+
 def test_first_report_of_the_step_is_taken() -> None:
-    assert first_failed_test(["$ pytest", "...F.F", "___ test_a ___", "___ test_b ___"]) == 2
-    assert first_failed_test(["$ make", "error: missing ;"]) is None
+    assert first_report(["$ pytest", "...F.F", "___ test_a ___", "___ test_b ___", ""]) == 2
+    assert first_report(["$ make", "error: missing ;", "make: *** Error 1"]) is None
+
+
+def test_last_line_of_the_step_is_no_report() -> None:
+    assert first_report(["deploying", "refused", "##[error]Process completed with code 1"]) is None

@@ -4,6 +4,8 @@ import re
 from collections.abc import Iterable, Mapping
 from typing import Literal
 
+from why_ci_failed.reports import STARTS_TEST_REPORT
+
 Kind = Literal["test", "build", "dependency", "style check", "network", "time limit", "other"]
 
 # The special kinds come before the general ones, because many messages of the special kinds
@@ -14,14 +16,14 @@ IN_THE_LOG: Mapping[Kind, str] = {
     "network": r"could ?n[o']t resolve host|name resolution|unable to connect|failed to connect"
     r"|connection (?:refused|reset)|network is unreachable|tls handshake|ssl connect error"
     r"|failed to open tcp|\bE(?:TIMEDOUT|CONNRESET|CONNREFUSED|NOTFOUND|AI_AGAIN)\b"
-    r"|bad gateway|service (?:temporarily )?unavailable|\b404 not found",
+    r"|returned error: \d{3}|bad gateway|service (?:temporarily )?unavailable|\b404 not found",
     "dependency": r"no matching (?:distribution|package|version)"
     r"|could not find (?:a version|gem)|unable to (?:locate package|find image)"
     r"|(?:resolve|unmet|missing)(?: peer)? dependenc|compatible versions|can't find crate"
     r"|packages? .*not (?:available|found|installed)|cannot find (?:module|package)"
     r"|no module named|error while loading shared libraries",
-    "style check": r"\b(?:eslint|prettier|stylelint|rubocop|flake8|pylint|ruff|golint|gofmt"
-    r"|rustfmt|clippy|checkstyle|ktlint|swiftlint|markdownlint|lint(?:er|ing)?)\b"
+    "style check": r"\b(?:eslint|prettier|stylelint|rubocop|flake8|pylint|ruff|gofmt|rustfmt"
+    r"|clippy|checkstyle|ktlint|phpstan|psalm|pre-commit|lint(?:er|ing)?)\b"
     r"|line (?:too long|longer)|modified by this hook|trailing (?:white)?space",
     "test": r"assert|\bfailed tests?\b|\btests? failed"
     r"|\b[1-9]\d* (?:tests? )?fail(?:ed|ures?|ing)",
@@ -36,11 +38,11 @@ IN_THE_COMMAND: Mapping[Kind, str] = {
 }
 
 
-def guess_kind(command: str, explanation: Iterable[str], *, is_test_report: bool) -> Kind:
+def guess_kind(command: str, explanation: Iterable[str]) -> Kind:
     """Goes by the first line of the explanation that says something, or else by the command."""
-    if is_test_report:
-        return "test"
     for text in explanation:
+        if STARTS_TEST_REPORT.fullmatch(text):
+            return "test"
         if kind := first_match(IN_THE_LOG, text):
             return kind
     return first_match(IN_THE_COMMAND, command) or "other"

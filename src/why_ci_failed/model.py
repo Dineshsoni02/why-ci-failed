@@ -5,7 +5,7 @@ import time
 from collections.abc import Callable, Mapping, Sequence
 from dataclasses import dataclass, field
 
-import httpx
+import httpx2
 
 GEMINI = "https://generativelanguage.googleapis.com/v1beta/openai"
 GEMINI_MODEL = "gemini-3.1-flash-lite"
@@ -13,7 +13,7 @@ TRY_AGAIN = {408, 429, 500, 502, 503, 504}
 
 
 class ModelError(Exception):
-    """The message is for the user. It never contains the key or the text of the service."""
+    """The message is for the user, as a part of a sentence. It never contains the key."""
 
 
 class DailyLimitError(ModelError):
@@ -70,36 +70,36 @@ class Model:
             time.sleep(wait)
             self.before_request()
             try:
-                response = httpx.post(
+                response = httpx2.post(
                     f"{self.settings.base_url.rstrip('/')}/chat/completions",
                     headers={"Authorization": f"Bearer {self.settings.key}"},
                     json=request,
                     timeout=self.time_limit,
                 )
-            except httpx.TimeoutException:
+            except httpx2.TimeoutException:
                 problem = "didn't answer in time"
                 continue
-            except httpx.TransportError:
+            except httpx2.TransportError:
                 problem = "couldn't be reached"
                 continue
             if response.status_code == 429 and "PerDay" in response.text:
-                raise DailyLimitError("The daily limit of the model service is used up")
+                raise DailyLimitError("the daily limit of the model service is used up")
             if response.status_code not in TRY_AGAIN:
                 return text_of(response)
             problem = f"answered with HTTP {response.status_code}"
-        raise ModelError(f"The model service {problem}")
+        raise ModelError(f"the model service {problem}")
 
 
-def text_of(response: httpx.Response) -> str:
+def text_of(response: httpx2.Response) -> str:
     if response.status_code != 200:
         raise ModelError(
-            f"The model service refused the request with HTTP {response.status_code}, "
-            "so please check the key, the address and the name of the model"
+            f"the model service refused the request with HTTP {response.status_code}. "
+            "Please check the key, the address and the name of the model"
         )
     try:
         text = response.json()["choices"][0]["message"]["content"]
     except (ValueError, LookupError, TypeError):
         text = None
     if not isinstance(text, str):
-        raise ModelError("The answer of the model service has an unknown format")
+        raise ModelError("the answer of the model service has an unknown format")
     return text
