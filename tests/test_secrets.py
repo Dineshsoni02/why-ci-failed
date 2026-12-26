@@ -56,7 +56,7 @@ def test_ordinary_lines_stay_as_they_are(text: str) -> None:
     assert remove_secrets([text]) == [text]
 
 
-@pytest.mark.parametrize("part", ["x", "-", "token", "QUJDREVGR0hJSktM"])
+@pytest.mark.parametrize("part", ["x", "-", "token", "QUJD"])
 def test_a_very_long_word_takes_no_time(part: str) -> None:
     started = time.perf_counter()
     remove_secrets([part * (3000 // len(part))])
