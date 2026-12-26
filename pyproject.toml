@@ -25,7 +25,7 @@ dev = [
     "ruff>=0.11",
 ]
 # Only needed to train the line classifier and to compute the scores.
-evaluation = ["scikit-learn>=1.7"]
+evaluation = ["scikit-learn>=1.10"]
 
 [tool.uv]
 default-groups = ["dev", "evaluation"]

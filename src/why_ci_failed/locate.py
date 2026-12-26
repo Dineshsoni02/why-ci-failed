@@ -23,6 +23,7 @@ FOR_THE_MODEL = 150
 
 @dataclass(frozen=True)
 class Clues:
+    command: str
     step: list[Line]
     scores: Sequence[float]
     """How much each line of the step looks like the start of the explanation."""
@@ -41,21 +42,22 @@ class Place:
 
 def look_for_clues(lines: list[Line]) -> Clues:
     step = failed_step(lines)
-    texts = [line.text for line in step]
-    return Clues(step, classifier.scores(texts), first_failed_test(texts))
+    texts = [line.text for line in step.lines]
+    return Clues(step.command, step.lines, classifier.scores(texts), first_failed_test(texts))
 
 
 def find_place(clues: Clues) -> Place:
-    start = clues.step[best_starts(clues)[0]].number
-    first, last = screen_around(start, clues.step[-1].number)
+    start = best_starts(clues)[0]
+    shown = clues.step[around(start, len(clues.step))]
     # A known report, or a step that is shown completely, leaves little room for a mistake.
     sure = clues.report is not None or len(clues.step) <= LIMIT
-    return Place(first, last, start, sure)
+    return Place(shown[0].number, shown[-1].number, clues.step[start].number, sure)
 
 
-def screen_around(start: int, end_of_step: int) -> tuple[int, int]:
-    last = min(start - BEFORE + LIMIT - 1, end_of_step)
-    return max(1, last - LIMIT + 1), last
+def around(start: int, length: int) -> slice:
+    """A screen full of a step, as positions: mostly what follows the start."""
+    last = min(start - BEFORE + LIMIT, length)
+    return slice(max(0, last - LIMIT), last)
 
 
 def best_starts(clues: Clues) -> list[int]:
@@ -83,8 +85,7 @@ def candidates(clues: Clues) -> list[Line]:
     if len(with_text) > FOR_THE_MODEL:
         chosen = set(range(len(step) - AT_THE_END, len(step)))
         for start in best_starts(clues):
-            region = range(max(0, start - BEFORE), min(start - BEFORE + LIMIT, len(step)))
-            larger = chosen.union(region)
+            larger = chosen.union(range(len(step))[around(start, len(step))])
             if len(larger & with_text) > FOR_THE_MODEL:
                 break
             chosen = larger

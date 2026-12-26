@@ -37,7 +37,7 @@ Features = list[set[str]]
 
 
 def step_features(log: LabelledLog) -> Features:
-    return features([line.text for line in failed_step(log.lines)])
+    return features([line.text for line in failed_step(log.lines).lines])
 
 
 def train(logs: Sequence[LabelledLog], all_features: Sequence[Features]) -> dict[str, float]:
@@ -67,7 +67,7 @@ def example_lines(log: LabelledLog, draw: random.Random) -> tuple[list[int], lis
 
     Both are empty when the label isn't in the step.
     """
-    step = failed_step(log.lines)
+    step = failed_step(log.lines).lines
     starts: list[int] = []
     others = set(range(len(step)))
     for label in log.labels:
@@ -101,8 +101,8 @@ def cross_validated_clues(logs: Sequence[LabelledLog]) -> dict[str, Clues]:
         for i in held_out:
             step = failed_step(logs[i].lines)
             scores = [sum(weights.get(name, 0.0) for name in found) for found in all_features[i]]
-            report = first_failed_test([line.text for line in step])
-            result[logs[i].name] = Clues(step, scores, report)
+            report = first_failed_test([line.text for line in step.lines])
+            result[logs[i].name] = Clues(step.command, step.lines, scores, report)
     return result
 
 

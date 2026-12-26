@@ -1,0 +1,78 @@
+{
+ "tuning part": {
+  "methods": {
+   "Last 30 lines of the log": {
+    "logs": 398,
+    "solved": 0.452,
+    "interval_from": 0.323,
+    "interval_to": 0.583,
+    "whole_label_shown": 0.339,
+    "median_lines_shown": 30.0
+   },
+   "Last line with an error word": {
+    "logs": 398,
+    "solved": 0.51,
+    "interval_from": 0.392,
+    "interval_to": 0.633,
+    "whole_label_shown": 0.352,
+    "median_lines_shown": 30.0
+   },
+   "Last 30 lines of the failed step": {
+    "logs": 398,
+    "solved": 0.729,
+    "interval_from": 0.616,
+    "interval_to": 0.829,
+    "whole_label_shown": 0.568,
+    "median_lines_shown": 30.0
+   },
+   "Keyword rules in the failed step": {
+    "logs": 398,
+    "solved": 0.887,
+    "interval_from": 0.817,
+    "interval_to": 0.947,
+    "whole_label_shown": 0.693,
+    "median_lines_shown": 30.0
+   },
+   "Line classifier in the failed step": {
+    "logs": 398,
+    "solved": 0.812,
+    "interval_from": 0.715,
+    "interval_to": 0.895,
+    "whole_label_shown": 0.613,
+    "median_lines_shown": 30.0
+   },
+   "Keyword rules, then line classifier": {
+    "logs": 398,
+    "solved": 0.917,
+    "interval_from": 0.855,
+    "interval_to": 0.965,
+    "whole_label_shown": 0.701,
+    "median_lines_shown": 30.0
+   }
+  },
+  "confidence of the last method": {
+   "sure": {
+    "logs": 238,
+    "solved": 0.983
+   },
+   "not sure": {
+    "logs": 160,
+    "solved": 0.819
+   }
+  },
+  "parts": {
+   "whole log": {
+    "median_lines": 884.0,
+    "has_enough_labelled_lines": 1.0
+   },
+   "failed step": {
+    "median_lines": 159.5,
+    "has_enough_labelled_lines": 0.95
+   },
+   "candidates": {
+    "median_lines": 123.5,
+    "has_enough_labelled_lines": 0.947
+   }
+  }
+ }
+}

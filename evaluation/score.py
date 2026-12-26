@@ -73,7 +73,7 @@ def score(logs: Sequence[LabelledLog], clues: Mapping[str, Clues]) -> dict[str, 
     print(TABLE_HEAD)
     methods = {}
     for name, method in METHODS.items():
-        methods[name] = summary([judge(log, method(log, clues[log.name])) for log in logs])
+        methods[name] = summary([judge(log, method(log.lines, clues[log.name])) for log in logs])
         print(table_row(name, methods[name]))
 
     result: dict[str, object] = {

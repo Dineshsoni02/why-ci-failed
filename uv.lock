@@ -1034,4 +1034,4 @@ dev = [
     { name = "pytest", specifier = ">=8.3" },
     { name = "ruff", specifier = ">=0.11" },
 ]
-evaluation = [{ name = "scikit-learn", specifier = ">=1.7" }]
+evaluation = [{ name = "scikit-learn", specifier = ">=1.10" }]
