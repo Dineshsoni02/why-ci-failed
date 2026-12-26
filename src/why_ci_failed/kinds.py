@@ -8,6 +8,10 @@ from why_ci_failed.reports import LONGEST, STARTS_TEST_REPORT
 
 Kind = Literal["test", "build", "dependency", "style check", "network", "time limit", "other"]
 
+STYLE_TOOL = (
+    "(?:eslint|prettier|stylelint|rubocop|flake8|pylint|ruff|gofmt|rustfmt|clippy|checkstyle"
+    "|ktlint|phpstan|psalm|pre-commit)"
+)
 # The special kinds come before the general ones, because many messages of the special kinds
 # contain words such as "error" and "failed" as well.
 IN_THE_LOG: Mapping[Kind, str] = {
@@ -22,8 +26,7 @@ IN_THE_LOG: Mapping[Kind, str] = {
     r"|(?:resolve|unmet|missing)(?: peer)? dependenc|compatible versions|can't find crate"
     r"|packages? .*not (?:available|found|installed)|cannot find (?:module|package)"
     r"|no module named|error while loading shared libraries",
-    "style check": r"\b(?:eslint|prettier|stylelint|rubocop|flake8|pylint|ruff|gofmt|rustfmt"
-    r"|clippy|checkstyle|ktlint|phpstan|psalm|pre-commit|lint(?:er|ing)?)\b"
+    "style check": rf"\b(?:{STYLE_TOOL}|lint(?:er|ing)?)\b"
     r"|line (?:too long|longer)|modified by this hook|trailing (?:white)?space",
     "test": r"assert|\bfailed tests?\b|\btests? failed"
     r"|\b[1-9]\d* (?:tests? )?fail(?:ed|ures?|ing)",
@@ -31,7 +34,7 @@ IN_THE_LOG: Mapping[Kind, str] = {
     r"|no such file|no rakefile|command not found|warning:",
 }
 IN_THE_COMMAND: Mapping[Kind, str] = {
-    "style check": r"lint|format|style",
+    "style check": rf"{STYLE_TOOL}|lint|fmt|(?<!-)\bformat\b|code.?style",
     "test": r"test|check|spec",
     "dependency": r"install",
     "build": r"build|make|compile",
@@ -40,13 +43,15 @@ IN_THE_COMMAND: Mapping[Kind, str] = {
 
 def guess_kind(command: str, explanation: Iterable[str]) -> Kind:
     """Goes by the first line of the explanation that says something, or else by the command."""
+    by_command = first_match(IN_THE_COMMAND, command)
     for line in explanation:
         text = line[:LONGEST]
         if STARTS_TEST_REPORT.fullmatch(text):
             return "test"
         if kind := first_match(IN_THE_LOG, text):
-            return kind
-    return first_match(IN_THE_COMMAND, command) or "other"
+            # "error" can be anything, so the name of a linter says more.
+            return "style check" if kind == "build" and by_command == "style check" else kind
+    return by_command or "other"
 
 
 def first_match(rules: Mapping[Kind, str], text: str) -> Kind | None:
