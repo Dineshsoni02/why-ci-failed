@@ -102,8 +102,9 @@ uv run python -m evaluation.github_steps  # takes the newest runs, so the result
 - Nobody uses it yet.
 - The scored logs are from 2019 and earlier. That's older than today's language models, so a model
   may have seen them in its training.
-- The 40 repositories of the table weren't completely unseen. Before the split, I read four of their
-  marks to learn the format, and counted in all logs how Travis CI words a failed command.
+- The 40 repositories of the table weren't completely unseen. Before the split, four of their marks
+  were read to learn the format, and all logs were searched for the ways in which Travis CI words a
+  failed command.
 - Some marks are wrong. The authors asked developers about 144 of them, and 12 weren't the reason.
 - If a step only checks the result of an earlier one, you see the check and not the reason.
 - The kind of failure is a guess. The data has no answers to measure it with.
