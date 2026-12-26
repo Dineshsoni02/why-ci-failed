@@ -37,7 +37,7 @@ Features = list[set[str]]
 
 
 def step_features(log: LabelledLog) -> Features:
-    return features([line.text for line in failed_step(log.lines).lines])
+    return list(features([line.text for line in failed_step(log.lines).lines]))
 
 
 def train(logs: Sequence[LabelledLog], all_features: Sequence[Features]) -> dict[str, float]:

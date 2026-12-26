@@ -7,7 +7,7 @@ weights with scikit-learn. Here they are only added up, so the tool runs without
 import json
 import re
 from collections import Counter
-from collections.abc import Sequence
+from collections.abc import Iterator, Sequence
 from functools import cache
 from itertools import pairwise
 from pathlib import Path
@@ -79,7 +79,7 @@ DIGITS = re.compile(r"\d+")
 DISTANCES = [2**power for power in range(11)]
 
 
-def features(step: Sequence[str]) -> list[set[str]]:
+def features(step: Sequence[str]) -> Iterator[set[str]]:
     """The features of every line, given the lines of the whole step."""
     texts = [text[:LONGEST] for text in step]
     signs = [{name for name, sign in SIGNS.items() if sign.search(text)} for text in texts]
@@ -87,7 +87,6 @@ def features(step: Sequence[str]) -> list[set[str]]:
     repeated = Counter(shapes)
     indents = [len(text) - len(text.lstrip()) for text in texts]
 
-    result = []
     for i, text in enumerate(texts):
         words = [DIGITS.sub("0", word.lower()) for word in WORD.findall(text)]
         found = {f"sign {name}" for name in signs[i]}
@@ -107,8 +106,7 @@ def features(step: Sequence[str]) -> list[set[str]]:
             found.add("less indented than before")
         if i + 1 < len(texts) and indents[i] < indents[i + 1]:
             found.add("next one is indented")
-        result.append(found)
-    return result
+        yield found
 
 
 @cache
