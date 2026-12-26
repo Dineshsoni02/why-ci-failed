@@ -93,7 +93,8 @@ def from_rules(clues: Clues, place: Place, why_no_model: str) -> Explanation:
         sure=place.sure,
         elsewhere=other_places(clues, lines),
         by_model=False,
-        how=f"These lines were found without a language model, because {why_no_model}.",
+        how=f"These lines were found without a language model, because {why_no_model}. "
+        "The explanation seems to start at the marked line.",
     )
 
 
@@ -133,7 +134,9 @@ def between(lines: Iterable[Line], first: int, last: int) -> list[Line]:
 
 def headline(reason: Iterable[str]) -> str:
     """The first line that says more than "Failures:"."""
-    texts = [text.strip() for text in reason if not COUNT_OR_HEADING.fullmatch(text)]
+    texts = [
+        text.strip() for text in reason if not COUNT_OR_HEADING.fullmatch(text[:LONGEST_SENTENCE])
+    ]
     # "cart.hs:94:10: Warning:" needs the next line to make sense.
     end = 2 if texts and texts[0].endswith(":") else 1
     return " ".join(texts[:end]).strip(" =_#-●✖✗×")

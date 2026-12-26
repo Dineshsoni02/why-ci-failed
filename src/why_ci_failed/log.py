@@ -19,8 +19,6 @@ CONTROL = re.compile(r"[\x00-\x08\x0b-\x1f\x7f-\x9f]")
 GITHUB_PREFIX = re.compile(
     r"^(?:[^\t]*\t[^\t]*\t)?\ufeff?\d{4}-\d\d-\d\dT\d\d:\d\d:\d\d\.\d+Z ?",
 )
-
-
 GITHUB_MARK = re.compile(r"^##\[\w+\]")
 
 

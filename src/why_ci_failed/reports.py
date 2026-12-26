@@ -52,6 +52,8 @@ def any_of(patterns: Iterable[str]) -> re.Pattern[str]:
     return re.compile("|".join(f"(?:{pattern})" for pattern in patterns))
 
 
+LONGEST = 1000
+"""Only this many characters of a line are looked at, because a minified script can be one line."""
 STARTS_TEST_REPORT = any_of(FAILED_TEST.values())
 STARTS_REPORT = any_of([*FAILED_TEST.values(), *OTHER_REPORTS.values()])
 
@@ -61,4 +63,5 @@ def first_report(step: Sequence[str]) -> int | None:
 
     The last line doesn't count. It says that the step has failed, but rarely why.
     """
-    return next((i for i, text in enumerate(step[:-1]) if STARTS_REPORT.fullmatch(text)), None)
+    starts = (STARTS_REPORT.fullmatch(text[:LONGEST]) for text in step[:-1])
+    return next((i for i, start in enumerate(starts) if start), None)

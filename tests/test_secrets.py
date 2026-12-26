@@ -1,3 +1,5 @@
+import time
+
 import pytest
 
 from why_ci_failed.secrets import REMOVED, remove_secrets
@@ -52,6 +54,13 @@ def test_secrets_are_removed(before: str, secret: str, after: str) -> None:
 )
 def test_ordinary_lines_stay_as_they_are(text: str) -> None:
     assert remove_secrets([text]) == [text]
+
+
+@pytest.mark.parametrize("part", ["x", "-", "token", "QUJDREVGR0hJSktM"])
+def test_a_very_long_word_takes_no_time(part: str) -> None:
+    started = time.perf_counter()
+    remove_secrets([part * (3000 // len(part))])
+    assert time.perf_counter() - started < 0.2
 
 
 def test_private_key_is_removed_line_by_line() -> None:

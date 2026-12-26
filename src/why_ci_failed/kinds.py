@@ -4,7 +4,7 @@ import re
 from collections.abc import Iterable, Mapping
 from typing import Literal
 
-from why_ci_failed.reports import STARTS_TEST_REPORT
+from why_ci_failed.reports import LONGEST, STARTS_TEST_REPORT
 
 Kind = Literal["test", "build", "dependency", "style check", "network", "time limit", "other"]
 
@@ -40,7 +40,8 @@ IN_THE_COMMAND: Mapping[Kind, str] = {
 
 def guess_kind(command: str, explanation: Iterable[str]) -> Kind:
     """Goes by the first line of the explanation that says something, or else by the command."""
-    for text in explanation:
+    for line in explanation:
+        text = line[:LONGEST]
         if STARTS_TEST_REPORT.fullmatch(text):
             return "test"
         if kind := first_match(IN_THE_LOG, text):

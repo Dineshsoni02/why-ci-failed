@@ -29,13 +29,16 @@ SECRET = re.compile(
     """,
     re.VERBOSE,
 )
-SECRET_NAME = r"[\w-]*(?:token|secret|passw(?:or)?d|passphrase|(?:api|access|private|auth)[_-]?key)"
+SECRET_NAME = r"(?:token|secret|passw(?:or)?d|passphrase|(?:api|access|private|auth)[_-]?key)"
 # DB_PASSWORD=..., "api_key": "...", --token ..., but not "Unexpected token: }" and not the stars
-# or the "[secure]" that a CI service has already put there.
+# or the "[secure]" that a CI service has already put there. The limits keep this fast on lines
+# with a very long word, such as a minified script.
 NAMED_SECRET = re.compile(
     rf"""(?ix)
-    (?<!unexpected\ )
-    (?P<name> {SECRET_NAME}\w*["']?\s?[=:]\s?["']? | --{SECRET_NAME}\s )
+    (?P<name>
+        (?<!unexpected\ ) {SECRET_NAME} \w{{0,30}} ["']? \s? [=:] \s? ["']?
+      | (?<![\w-]) --[\w-]{{0,30}}? {SECRET_NAME} \s
+    )
     (?!\*\*\*|\[secure\]|\[removed\]|\$|<)
     [^\s"',;]{{6,}}
     """

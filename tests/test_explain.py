@@ -1,4 +1,7 @@
 import json
+import time
+
+import pytest
 
 from tests.stand_in import Reply, StandIn
 from why_ci_failed.explain import explain
@@ -45,7 +48,7 @@ def test_without_a_model() -> None:
     assert result.kind == "test"
     assert result.sure
     assert not result.by_model
-    assert result.how.endswith("without a language model, because none is set up.")
+    assert "without a language model, because none is set up." in result.how
 
 
 def test_model_chooses_and_the_lines_come_from_the_log(service: StandIn) -> None:
@@ -72,7 +75,7 @@ def test_rules_answer_when_the_model_makes_up_a_line(service: StandIn) -> None:
     result = explain(lines(TESTS), model(service))
     assert (result.first, result.last) == (5, 5)
     assert not result.by_model
-    assert result.how.endswith("because the model chose line 99, which it had never seen.")
+    assert "because the model chose line 99, which it had never seen." in result.how
 
 
 def test_rules_answer_when_the_service_is_down(service: StandIn) -> None:
@@ -80,7 +83,7 @@ def test_rules_answer_when_the_service_is_down(service: StandIn) -> None:
     result = explain(lines(TESTS), model(service))
     assert (result.first, result.last) == (5, 5)
     assert not result.by_model
-    assert result.how.endswith("because the model service answered with HTTP 503.")
+    assert "because the model service answered with HTTP 503." in result.how
 
 
 def test_sentence_with_a_made_up_name_is_replaced(service: StandIn) -> None:
@@ -128,3 +131,13 @@ def test_endless_line_does_not_end_up_in_the_sentence() -> None:
     result = explain(lines("$ make\nerror: " + "x" * 5000 + "\nThe build exited with 1."), None)
     assert len(result.sentence) < 400
     assert result.sentence.endswith("more characters)")
+
+
+@pytest.mark.parametrize("part", ["x > ", "="])
+def test_very_long_lines_take_no_time(part: str) -> None:
+    log = lines(TESTS)
+    for i in (3, 5):  # before the report about the failed test, and in it
+        log[i] = Line(i + 1, part * (100_000 // len(part)) + "x")
+    started = time.perf_counter()
+    explain(log, None)
+    assert time.perf_counter() - started < 2

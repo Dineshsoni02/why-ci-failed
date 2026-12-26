@@ -55,7 +55,8 @@ def test_explains_a_file(
         '  8  The command "npm test" exited with 1.\n'
         "\n"
         f"{log} has 8 lines. "
-        "These lines were found without a language model, because none is set up.\n"
+        "These lines were found without a language model, because none is set up. "
+        "The explanation seems to start at the marked line.\n"
     )
 
 
